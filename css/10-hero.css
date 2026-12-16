@@ -1,0 +1,32 @@
+/* ---------------------------------------------------------------- hero */
+header.hero {
+  border-bottom: 1px solid var(--line);
+  padding: 64px 0 40px;
+  text-align: center;
+}
+h1 {
+  font-size: clamp(30px, 5vw, 46px);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+h1 .sub { display: block; font-size: 0.46em; font-weight: 500; color: var(--muted);
+          letter-spacing: 0; margin-top: 12px; }
+.venue { color: var(--muted); font-size: 14.5px; margin: 6px 0 22px; }
+
+.authors { margin: 0 0 6px; font-size: 17px; color: var(--ink); }
+.equal   { margin: 0 0 4px; font-size: 13px; color: var(--muted); }
+.authors sup { font-size: 0.72em; }
+.affil   { margin: 0 0 24px; font-size: 14.5px; color: var(--muted); }
+
+.links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.links a {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 17px; border-radius: 999px;
+  background: var(--ink); color: var(--surface);
+  text-decoration: none; font-size: 14.5px; font-weight: 550;
+  transition: transform .12s ease, opacity .12s ease;
+}
+.links a:hover { transform: translateY(-1px); opacity: .88; }
+.links a.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }

@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<!--
+  Project page for "Are Autism and ADHD Two Conditions, or Two Views of One?". Static output,
+  no runtime fetches.
+
+  GENERATED FILE -- DO NOT EDIT. index.html is assembled from sections/*.html and style.css
+  from css/*.css by build_io_page.py. Charts are inline SVG drawn by make_charts.py between
+  "chart:NAME" and "/chart:NAME" markers in the partials.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Are Autism and ADHD Two Conditions, or Two Views of One?</title>
+<meta name="description" content="Autism and ADHD co-occur 4.4 times more often than chance in US children and share part of their genetic risk (genetic correlation 0.44).">
+<script>
+  (function () {
+    var t = 'light';
+    try { t = localStorage.getItem('aa-theme') || 'light'; } catch (e) {}
+    document.documentElement.setAttribute('data-theme', t);
+  }());
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="md-theme" role="radiogroup" aria-label="Colour theme">
+  <button role="radio" data-theme-set="light" aria-checked="true">Light</button>
+  <button role="radio" data-theme-set="dark" aria-checked="false">Dark</button>
+  <button role="radio" data-theme-set="system" aria-checked="false">System</button>
+</div>
+
+<header class="hero">
+  <canvas id="chaos" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>Are Autism and ADHD Two Conditions, or Two Views of One?
+      <span class="sub">Co&#8209;occurrence in national survey records and shared genetic risk from public GWAS data</span>
+    </h1>
+    <p class="venue">BIOT 5976 Directed Study &middot; Fall 2026</p>
+    <p class="authors">Dhairya Bhatia</p>
+    <p class="affil">Northeastern University, Boston, MA &middot; Supervisor: Prof. Sudhakaran Prabakaran</p>
+    <div class="links">
+      <a href="assets/paper.pdf">Paper</a>
+      <a href="assets/supplementary.pdf">Supplementary</a>
+      <a href="https://github.com/dhairyab0069/biot5976">Code</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section class="glance">
+  <h2>At a glance</h2>
+  <div class="stats">
+    <div class="stat"><div class="n"><span data-to="4.4">4.4</span>&times;</div><div class="l">more children with both diagnoses than chance predicts</div></div>
+    <div class="stat amber"><div class="n">OR <span data-to="9.0">9.0</span></div><div class="l">odds of ADHD in a child with autism (7.4&ndash;10.8)</div></div>
+    <div class="stat green"><div class="n"><span data-to="3">3</span> of 26</div><div class="l">ADHD risk loci also significant in autism</div></div>
+    <div class="stat red"><div class="n">r<sub>g</sub> = <span data-to="0.44">0.44</span></div><div class="l">genetic correlation of ADHD and autism</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Abstract</h2>
+  <p class="lede">
+    Autism and ADHD are diagnosed together far more often than chance predicts, and the community now
+    speaks of <strong>&ldquo;AuDHD&rdquo;</strong> to describe this convergence. We ask how large the
+    overlap is in a national population, and whether it has a genetic basis.
+  </p>
+  <p>
+    Using the public records of the 2024 National Survey of Children&rsquo;s Health (50,804 children),
+    replicated in 2022 and 2023, we measure co&#8209;occurrence with effect sizes and survey&#8209;weighted
+    bootstrap intervals. Children with both diagnoses are <strong>4.4 times</strong> as common as expected
+    if the two were unrelated, and a child with autism has <strong>5.2 times the risk</strong> and
+    <strong>9.0 times the odds</strong> of also having ADHD. The overlap holds after adjustment, in every
+    survey year, in boys and girls, and in random samples of only 500 children.
+  </p>
+  <p>
+    Using public GWAS summary statistics for ADHD and autism, we find <strong>shared risk loci</strong> on
+    chromosomes 5 and 20, <strong>86%</strong> of ADHD&rsquo;s strongest signals pointing the same way in
+    autism, and a <strong>genetic correlation of 0.44</strong>. Autism and ADHD are two related conditions on
+    a partly shared genetic background, not one condition seen twice.
+  </p>
+</section>
+
+<section>
+  <h2>Research questions</h2>
+  <div class="rqs">
+    <div class="rq">
+      <div class="rqtag">RQ1</div>
+      <div><div class="rqq">Do ADHD and autism overlap, and by how much?</div>
+      <div class="rqhow">National survey records &middot; effect sizes with 95% intervals</div></div>
+    </div>
+    <div class="rq">
+      <div class="rqtag">RQ2</div>
+      <div><div class="rqq">Are there genetic indicators that map this overlap?</div>
+      <div class="rqhow">Public GWAS &middot; shared loci and genetic correlation</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Approach</h2>
+  <p>Two independent lines of evidence, both from public data, so every number can be reproduced.</p>
+  <div class="flow">
+    <div class="lane">
+      <div class="lanehead">RQ1 &middot; Survey records</div>
+      <div class="steps">
+        <div class="step"><b>NSCH 2022&ndash;2024</b><span>50,804 children in 2024, survey&#8209;weighted</span></div>
+        <div class="step"><b>2&times;2 table</b><span>autism &times; ADHD, &ldquo;ever told by a doctor&rdquo;</span></div>
+        <div class="step"><b>Effect sizes</b><span>observed/expected, risk ratio, odds ratio</span></div>
+        <div class="step"><b>Bootstrap</b><span>2,000 resamples within survey strata</span></div>
+      </div>
+    </div>
+    <div class="lane">
+      <div class="lanehead">RQ2 &middot; Genetics</div>
+      <div class="steps">
+        <div class="step"><b>GWAS</b><span>ADHD: 38,691 cases &middot; autism: 18,381 cases</span></div>
+        <div class="step"><b>Clean &amp; align</b><span>5.57 million shared SNPs</span></div>
+        <div class="step"><b>Shared loci</b><span>genome&#8209;wide loci looked up across conditions</span></div>
+        <div class="step"><b>LD score regression</b><span>genetic correlation over 1.04 million SNPs</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>RQ1 &middot; A strong, stable overlap</h2>
+  <h3>Four times more co&#8209;occurrence than chance</h3>
+  <figure>
+<!-- chart:euler -->
+<svg class="chart euler" viewBox="0 0 640 390" role="img" aria-label="Autism 4.26%, ADHD 10.78%, both 2.02% of US children">
+<g class="e-asd"><circle cx="230.0" cy="205" r="107.1" class="ef-asd"/></g>
+<g class="e-adhd"><circle cx="393.1" cy="205" r="170.4" class="ef-adhd"/></g>
+<text class="cpt" x="181.8" y="201">Autism only</text><text class="cval" x="181.8" y="219">2.24%</text>
+<text class="cpt eboth" x="279.9" y="201">Both</text><text class="cval eboth" x="279.9" y="219">2.02%</text>
+<text class="cpt" x="464.7" y="201">ADHD only</text><text class="cval" x="464.7" y="219">8.76%</text>
+<text class="elab e-asdt" x="208.6" y="85.9">Autism 4.26%</text>
+<text class="elab e-adhdt" x="393.1" y="22.6">ADHD 10.78%</text>
+</svg>
+<!-- /chart:euler -->
+    <figcaption>Weighted share of US children (NSCH 2024), circle areas drawn to scale. If autism and ADHD
+    were unrelated, 0.46% of children would have both; the observed figure is 2.02%. Nearly half of autistic
+    children (47.5%) also have ADHD, against 9.1% of other children.</figcaption>
+  </figure>
+
+  <h3>Every measure of overlap points the same way</h3>
+  <figure>
+<!-- chart:effects -->
+<svg class="chart forest" viewBox="0 0 760 168" role="img" aria-label="Comorbidity effect sizes with 95% intervals">
+<line class="cg" x1="278.1" y1="16" x2="278.1" y2="128"/><text class="ct" x="278.1" y="144">1</text>
+<line class="cg" x1="365.2" y1="16" x2="365.2" y2="128"/><text class="ct" x="365.2" y="144">2</text>
+<line class="cg" x1="480.5" y1="16" x2="480.5" y2="128"/><text class="ct" x="480.5" y="144">5</text>
+<line class="cg" x1="567.7" y1="16" x2="567.7" y2="128"/><text class="ct" x="567.7" y="144">10</text>
+<line class="cchance" x1="278.1" y1="14" x2="278.1" y2="128"/>
+<text class="cax" x="430.0" y="162">times more than chance (log scale)</text>
+<text class="crow ctr" x="236" y="42">Observed / expected co-occurrence</text>
+<line class="fbar k-pink" x1="453.1" y1="38" x2="474.6" y2="38"/>
+<circle class="cdot k-pink" cx="464.7" cy="38" r="6.5" data-series="Observed / expected co-occurrence" data-group="estimate" data-value="4.41" data-unit=""><title>Observed / expected co-occurrence: 4.41 (4.02–4.77)</title></circle>
+<text class="cval cl" x="624" y="42">4.41 (4.02–4.77)</text>
+<text class="crow ctr" x="236" y="76">Risk ratio: ADHD with vs without autism</text>
+<line class="fbar k-blue" x1="471.1" y1="72" x2="498.1" y2="72"/>
+<circle class="cdot k-blue" cx="485.2" cy="72" r="6.5" data-series="Risk ratio: ADHD with vs without autism" data-group="estimate" data-value="5.19" data-unit=""><title>Risk ratio: ADHD with vs without autism: 5.19 (4.64–5.75)</title></circle>
+<text class="cval cl" x="624" y="76">5.19 (4.64–5.75)</text>
+<text class="crow ctr" x="236" y="110">Odds ratio</text>
+<line class="fbar k-orange" x1="530.3" y1="106" x2="577.4" y2="106"/>
+<circle class="cdot k-orange" cx="554.1" cy="106" r="6.5" data-series="Odds ratio" data-group="estimate" data-value="8.98" data-unit=""><title>Odds ratio: 8.98 (7.43–10.8)</title></circle>
+<text class="cval cl" x="624" y="110">8.98 (7.43–10.8)</text>
+</svg>
+<!-- /chart:effects -->
+    <figcaption>Effect sizes with 95% stratified&#8209;bootstrap intervals (2,000 resamples). The dashed line
+    is no association. Risk difference: <b>+38 percentage points</b> (34&ndash;43); Yule&rsquo;s Q: <b>0.80</b>.</figcaption>
+  </figure>
+
+  <h3>The overlap holds under every check</h3>
+  <figure>
+<!-- chart:robust -->
+<svg class="chart forest" viewBox="0 0 760 304" role="img" aria-label="Odds ratio for ADHD given autism under every check">
+<line class="cg" x1="275.0" y1="16" x2="275.0" y2="264"/><text class="ct" x="275.0" y="280">1</text>
+<line class="cg" x1="352.5" y1="16" x2="352.5" y2="264"/><text class="ct" x="352.5" y="280">2</text>
+<line class="cg" x1="455.0" y1="16" x2="455.0" y2="264"/><text class="ct" x="455.0" y="280">5</text>
+<line class="cg" x1="532.5" y1="16" x2="532.5" y2="264"/><text class="ct" x="532.5" y="280">10</text>
+<line class="cg" x1="610.0" y1="16" x2="610.0" y2="264"/><text class="ct" x="610.0" y="280">20</text>
+<line class="cchance" x1="275.0" y1="14" x2="275.0" y2="264"/>
+<text class="cax" x="430.0" y="298">odds ratio for ADHD given autism (log scale)</text>
+<text class="crow ctr" x="236" y="42">2024, ever told (main)</text>
+<line class="fbar k-orange" x1="499.3" y1="38" x2="541.1" y2="38"/>
+<circle class="cdot k-orange" cx="520.4" cy="38" r="6.5" data-series="2024, ever told (main)" data-group="estimate" data-value="8.98" data-unit=""><title>2024, ever told (main): 8.98 (7.43–10.8)</title></circle>
+<text class="cval cl" x="624" y="42">8.98 (7.43–10.8)</text>
+<text class="crow ctr" x="236" y="76">Adjusted for age, sex, education</text>
+<line class="fbar k-blue" x1="497.6" y1="72" x2="546.3" y2="72"/>
+<circle class="cdot k-blue" cx="520.7" cy="72" r="6.5" data-series="Adjusted for age, sex, education" data-group="estimate" data-value="9.0" data-unit=""><title>Adjusted for age, sex, education: 9.0 (7.32–11.32)</title></circle>
+<text class="cval cl" x="624" y="76">9 (7.32–11.32)</text>
+<text class="crow ctr" x="236" y="110">Current diagnosis</text>
+<line class="fbar k-blue" x1="502.5" y1="106" x2="544.4" y2="106"/>
+<circle class="cdot k-blue" cx="522.9" cy="106" r="6.5" data-series="Current diagnosis" data-group="estimate" data-value="9.18" data-unit=""><title>Current diagnosis: 9.18 (7.65–11.12)</title></circle>
+<text class="cval cl" x="624" y="110">9.18 (7.65–11.12)</text>
+<text class="crow ctr" x="236" y="144">2023 survey</text>
+<line class="fbar k-blue" x1="513.0" y1="140" x2="553.1" y2="140"/>
+<circle class="cdot k-blue" cx="534.4" cy="140" r="6.5" data-series="2023 survey" data-group="estimate" data-value="10.17" data-unit=""><title>2023 survey: 10.17 (8.4–12.03)</title></circle>
+<text class="cval cl" x="624" y="144">10.17 (8.4–12.03)</text>
+<text class="crow ctr" x="236" y="178">2022 survey</text>
+<line class="fbar k-blue" x1="477.7" y1="174" x2="515.2" y2="174"/>
+<circle class="cdot k-blue" cx="498.5" cy="174" r="6.5" data-series="2022 survey" data-group="estimate" data-value="7.38" data-unit=""><title>2022 survey: 7.38 (6.13–8.57)</title></circle>
+<text class="cval cl" x="624" y="178">7.38 (6.13–8.57)</text>
+<text class="crow ctr" x="236" y="212">Boys</text>
+<line class="fbar k-blue" x1="478.1" y1="208" x2="522.8" y2="208"/>
+<circle class="cdot k-blue" cx="501.0" cy="208" r="6.5" data-series="Boys" data-group="estimate" data-value="7.55" data-unit=""><title>Boys: 7.55 (6.15–9.17)</title></circle>
+<text class="cval cl" x="624" y="212">7.55 (6.15–9.17)</text>
+<text class="crow ctr" x="236" y="246">Girls</text>
+<line class="fbar k-blue" x1="495.4" y1="242" x2="587.9" y2="242"/>
+<circle class="cdot k-blue" cx="537.6" cy="242" r="6.5" data-series="Girls" data-group="estimate" data-value="10.47" data-unit=""><title>Girls: 10.47 (7.18–16.42)</title></circle>
+<text class="cval cl" x="624" y="246">10.47 (7.18–16.42)</text>
+</svg>
+<!-- /chart:robust -->
+    <figcaption>Odds ratio for ADHD given autism under each check: adjusted for age, sex and parent education,
+    current instead of lifetime diagnosis, other survey years, and by sex.</figcaption>
+  </figure>
+
+  <h3>It does not need a large sample</h3>
+  <table>
+    <thead><tr><th>Children in each random sample</th><th class="num">Median odds ratio</th><th class="num">Samples with a clear association</th></tr></thead>
+    <tbody>
+      <tr><td>200</td><td class="num">9.7</td><td class="num">78%</td></tr>
+      <tr><td>500</td><td class="num">9.1</td><td class="num">99%</td></tr>
+      <tr><td>1,000</td><td class="num">9.0</td><td class="num">99.9%</td></tr>
+      <tr><td>5,000</td><td class="num">9.0</td><td class="num">100%</td></tr>
+    </tbody>
+  </table>
+  <p class="small">1,000 random samples at each size. The odds ratio stays near 9 at every size; a larger sample only makes it more precise.</p>
+</section>
+
+<section>
+  <h2>RQ2 &middot; A shared, but partial, genetic basis</h2>
+  <h3>Shared risk loci</h3>
+  <table>
+    <thead><tr><th>Locus</th><th class="num">ADHD p</th><th class="num">Autism p</th><th>Direction</th></tr></thead>
+    <tbody>
+      <tr><td>chr5 rs4916723</td><td class="num">9.5&times;10<sup>&minus;15</sup></td><td class="num">1.9&times;10<sup>&minus;6</sup></td><td>same</td></tr>
+      <tr><td>chr5 rs77960</td><td class="num">2.5&times;10<sup>&minus;13</sup></td><td class="num">1.2&times;10<sup>&minus;3</sup></td><td>same</td></tr>
+      <tr><td>chr20 rs6082363</td><td class="num">4.4&times;10<sup>&minus;12</sup></td><td class="num">4.3&times;10<sup>&minus;8</sup></td><td>same</td></tr>
+      <tr><td>chr20 rs910805 (autism lead)</td><td class="num">1.1&times;10<sup>&minus;10</sup></td><td class="num">2.0&times;10<sup>&minus;9</sup></td><td>same</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Genome&#8209;wide significant loci that also reach the corrected threshold (p &lt; 0.0018) in the other condition. ADHD: Demontis et al. 2023; autism: Grove et al. 2019.</p>
+
+  <h3>ADHD&rsquo;s strongest signals point the same way in autism</h3>
+  <figure>
+<!-- chart:direction -->
+<svg class="chart scat" viewBox="0 0 640 420" role="img" aria-label="ADHD versus autism effect at 545 loci; 86% in the same direction">
+<rect class="qsame" x="335.0" y="20" width="275.0" height="175.0"/>
+<rect class="qsame" x="60" y="195.0" width="275.0" height="175.0"/>
+<line class="caxis" x1="60" y1="195.0" x2="610" y2="195.0"/><line class="caxis" x1="335.0" y1="20" x2="335.0" y2="370"/>
+<text class="ct" x="76.2" y="386">-8</text>
+<text class="ct" x="205.6" y="386">-4</text>
+<text class="ct" x="464.4" y="386">4</text>
+<text class="ct" x="593.8" y="386">8</text>
+<text class="ct ctr" x="52" y="315.7">-4</text>
+<text class="ct ctr" x="52" y="82.3">4</text>
+<text class="cax" x="335.0" y="406">ADHD effect (z)</text>
+<text class="cax" transform="translate(16 195.0) rotate(-90)">autism effect (z)</text>
+<circle class="sdot k-pink" style="--i:0" cx="584.9" cy="155.5" r="3"/>
+<circle class="sdot k-pink" style="--i:1" cx="84.1" cy="334.2" r="3"/>
+<circle class="sdot k-pink" style="--i:2" cx="579.3" cy="151.3" r="3"/>
+<circle class="sdot k-pink" style="--i:3" cx="98.2" cy="289.4" r="3"/>
+<circle class="sdot k-pink" style="--i:4" cx="560.2" cy="35.4" r="3"/>
+<circle class="sdot k-pink" style="--i:5" cx="114.0" cy="256.5" r="3"/>
+<circle class="sdot k-pink" style="--i:6" cx="541.3" cy="187.4" r="3"/>
+<circle class="sdot k-pink" style="--i:7" cx="533.2" cy="156.0" r="3"/>
+<circle class="sdot k-pink" style="--i:8" cx="529.7" cy="188.0" r="3"/>
+<circle class="sdot k-pink" style="--i:9" cx="142.6" cy="266.6" r="3"/>
+<circle class="sdot k-pink" style="--i:10" cx="527.2" cy="122.3" r="3"/>
+<circle class="sdot k-pink" style="--i:11" cx="143.6" cy="235.7" r="3"/>
+<circle class="sdot k-pink" style="--i:12" cx="144.0" cy="284.4" r="3"/>
+<circle class="sdot k-pink" style="--i:13" cx="524.6" cy="144.2" r="3"/>
+<circle class="sdot k-grey" style="--i:14" cx="523.4" cy="196.3" r="3"/>
+<circle class="sdot k-pink" style="--i:15" cx="146.1" cy="283.6" r="3"/>
+<circle class="sdot k-pink" style="--i:16" cx="147.4" cy="238.7" r="3"/>
+<circle class="sdot k-pink" style="--i:17" cx="523.0" cy="129.0" r="3"/>
+<circle class="sdot k-pink" style="--i:18" cx="149.2" cy="263.7" r="3"/>
+<circle class="sdot k-pink" style="--i:19" cx="150.4" cy="247.7" r="3"/>
+<circle class="sdot k-pink" style="--i:20" cx="519.9" cy="132.9" r="3"/>
+<circle class="sdot k-pink" style="--i:21" cx="151.2" cy="237.2" r="3"/>
+<circle class="sdot k-pink" style="--i:22" cx="156.0" cy="215.9" r="3"/>
+<circle class="sdot k-pink" style="--i:23" cx="514.8" cy="126.7" r="3"/>
+<circle class="sdot k-grey" style="--i:24" cx="156.9" cy="141.0" r="3"/>
+<circle class="sdot k-grey" style="--i:25" cx="511.8" cy="199.1" r="3"/>
+<circle class="sdot k-pink" style="--i:26" cx="511.3" cy="181.0" r="3"/>
+<circle class="sdot k-pink" style="--i:27" cx="510.9" cy="133.1" r="3"/>
+<circle class="sdot k-pink" style="--i:28" cx="161.0" cy="250.7" r="3"/>
+<circle class="sdot k-pink" style="--i:29" cx="163.9" cy="225.8" r="3"/>
+<circle class="sdot k-grey" style="--i:30" cx="506.1" cy="235.1" r="3"/>
+<circle class="sdot k-pink" style="--i:31" cx="164.3" cy="195.4" r="3"/>
+<circle class="sdot k-pink" style="--i:32" cx="164.1" cy="241.8" r="3"/>
+<circle class="sdot k-pink" style="--i:33" cx="164.1" cy="235.8" r="3"/>
+<circle class="sdot k-pink" style="--i:34" cx="166.3" cy="206.0" r="3"/>
+<circle class="sdot k-pink" style="--i:35" cx="165.3" cy="215.9" r="3"/>
+<circle class="sdot k-pink" style="--i:36" cx="504.0" cy="130.2" r="3"/>
+<circle class="sdot k-pink" style="--i:37" cx="166.5" cy="223.8" r="3"/>
+<circle class="sdot k-pink" style="--i:38" cx="502.8" cy="138.0" r="3"/>
+<circle class="sdot k-pink" style="--i:39" cx="502.3" cy="149.2" r="3"/>
+<circle class="sdot k-pink" style="--i:0" cx="503.1" cy="163.9" r="3"/>
+<circle class="sdot k-pink" style="--i:1" cx="167.0" cy="309.4" r="3"/>
+<circle class="sdot k-pink" style="--i:2" cx="502.2" cy="167.1" r="3"/>
+<circle class="sdot k-grey" style="--i:3" cx="502.9" cy="199.2" r="3"/>
+<circle class="sdot k-grey" style="--i:4" cx="168.5" cy="185.3" r="3"/>
+<circle class="sdot k-pink" style="--i:5" cx="168.5" cy="228.3" r="3"/>
+<circle class="sdot k-pink" style="--i:6" cx="168.7" cy="225.8" r="3"/>
+<circle class="sdot k-pink" style="--i:7" cx="169.5" cy="205.4" r="3"/>
+<circle class="sdot k-pink" style="--i:8" cx="500.9" cy="128.1" r="3"/>
+<circle class="sdot k-pink" style="--i:9" cx="169.9" cy="245.0" r="3"/>
+<circle class="sdot k-grey" style="--i:10" cx="498.6" cy="225.2" r="3"/>
+<circle class="sdot k-pink" style="--i:11" cx="171.2" cy="316.4" r="3"/>
+<circle class="sdot k-pink" style="--i:12" cx="171.1" cy="237.6" r="3"/>
+<circle class="sdot k-pink" style="--i:13" cx="497.7" cy="180.8" r="3"/>
+<circle class="sdot k-pink" style="--i:14" cx="172.6" cy="250.9" r="3"/>
+<circle class="sdot k-pink" style="--i:15" cx="172.0" cy="262.9" r="3"/>
+<circle class="sdot k-pink" style="--i:16" cx="171.9" cy="206.9" r="3"/>
+<circle class="sdot k-pink" style="--i:17" cx="497.2" cy="139.7" r="3"/>
+<circle class="sdot k-pink" style="--i:18" cx="172.9" cy="349.7" r="3"/>
+<circle class="sdot k-pink" style="--i:19" cx="497.0" cy="144.6" r="3"/>
+<circle class="sdot k-pink" style="--i:20" cx="174.2" cy="200.7" r="3"/>
+<circle class="sdot k-pink" style="--i:21" cx="174.2" cy="222.7" r="3"/>
+<circle class="sdot k-pink" style="--i:22" cx="494.7" cy="167.5" r="3"/>
+<circle class="sdot k-pink" style="--i:23" cx="495.4" cy="194.2" r="3"/>
+<circle class="sdot k-pink" style="--i:24" cx="494.6" cy="145.8" r="3"/>
+<circle class="sdot k-grey" style="--i:25" cx="174.3" cy="194.2" r="3"/>
+<circle class="sdot k-pink" style="--i:26" cx="175.0" cy="242.8" r="3"/>
+<circle class="sdot k-pink" style="--i:27" cx="494.9" cy="142.8" r="3"/>
+<circle class="sdot k-pink" style="--i:28" cx="495.1" cy="180.0" r="3"/>
+<circle class="sdot k-pink" style="--i:29" cx="493.7" cy="157.2" r="3"/>
+<circle class="sdot k-grey" style="--i:30" cx="176.9" cy="168.9" r="3"/>
+<circle class="sdot k-grey" style="--i:31" cx="176.8" cy="182.4" r="3"/>
+<circle class="sdot k-pink" style="--i:32" cx="177.0" cy="297.6" r="3"/>
+<circle class="sdot k-pink" style="--i:33" cx="177.8" cy="203.1" r="3"/>
+<circle class="sdot k-pink" style="--i:34" cx="491.6" cy="119.4" r="3"/>
+<circle class="sdot k-pink" style="--i:35" cx="492.7" cy="143.2" r="3"/>
+<circle class="sdot k-pink" style="--i:36" cx="177.2" cy="248.5" r="3"/>
+<circle class="sdot k-pink" style="--i:37" cx="492.4" cy="113.9" r="3"/>
+<circle class="sdot k-pink" style="--i:38" cx="177.2" cy="209.4" r="3"/>
+<circle class="sdot k-grey" style="--i:39" cx="178.6" cy="134.6" r="3"/>
+<circle class="sdot k-pink" style="--i:0" cx="491.1" cy="157.3" r="3"/>
+<circle class="sdot k-pink" style="--i:1" cx="178.7" cy="297.7" r="3"/>
+<circle class="sdot k-pink" style="--i:2" cx="178.6" cy="259.1" r="3"/>
+<circle class="sdot k-pink" style="--i:3" cx="179.3" cy="233.9" r="3"/>
+<circle class="sdot k-pink" style="--i:4" cx="491.3" cy="169.4" r="3"/>
+<circle class="sdot k-pink" style="--i:5" cx="179.0" cy="239.7" r="3"/>
+<circle class="sdot k-grey" style="--i:6" cx="180.0" cy="131.9" r="3"/>
+<circle class="sdot k-pink" style="--i:7" cx="179.5" cy="268.2" r="3"/>
+<circle class="sdot k-pink" style="--i:8" cx="489.9" cy="118.5" r="3"/>
+<circle class="sdot k-pink" style="--i:9" cx="180.0" cy="285.4" r="3"/>
+<circle class="sdot k-pink" style="--i:10" cx="180.4" cy="213.8" r="3"/>
+<circle class="sdot k-pink" style="--i:11" cx="180.1" cy="225.5" r="3"/>
+<circle class="sdot k-pink" style="--i:12" cx="180.8" cy="252.7" r="3"/>
+<circle class="sdot k-pink" style="--i:13" cx="180.8" cy="248.3" r="3"/>
+<circle class="sdot k-pink" style="--i:14" cx="180.9" cy="196.0" r="3"/>
+<circle class="sdot k-pink" style="--i:15" cx="180.6" cy="241.4" r="3"/>
+<circle class="sdot k-pink" style="--i:16" cx="180.3" cy="251.4" r="3"/>
+<circle class="sdot k-grey" style="--i:17" cx="180.0" cy="116.2" r="3"/>
+<circle class="sdot k-pink" style="--i:18" cx="180.6" cy="257.9" r="3"/>
+<circle class="sdot k-pink" style="--i:19" cx="180.9" cy="252.2" r="3"/>
+<circle class="sdot k-pink" style="--i:20" cx="489.6" cy="176.8" r="3"/>
+<circle class="sdot k-pink" style="--i:21" cx="489.2" cy="170.0" r="3"/>
+<circle class="sdot k-pink" style="--i:22" cx="489.2" cy="192.7" r="3"/>
+<circle class="sdot k-pink" style="--i:23" cx="181.4" cy="243.7" r="3"/>
+<circle class="sdot k-pink" style="--i:24" cx="182.5" cy="229.8" r="3"/>
+<circle class="sdot k-pink" style="--i:25" cx="487.8" cy="135.1" r="3"/>
+<circle class="sdot k-pink" style="--i:26" cx="487.1" cy="168.3" r="3"/>
+<circle class="sdot k-pink" style="--i:27" cx="488.0" cy="160.8" r="3"/>
+<circle class="sdot k-pink" style="--i:28" cx="181.9" cy="297.9" r="3"/>
+<circle class="sdot k-pink" style="--i:29" cx="182.6" cy="220.1" r="3"/>
+<circle class="sdot k-pink" style="--i:30" cx="182.7" cy="212.3" r="3"/>
+<circle class="sdot k-pink" style="--i:31" cx="183.0" cy="250.5" r="3"/>
+<circle class="sdot k-pink" style="--i:32" cx="487.0" cy="127.1" r="3"/>
+<circle class="sdot k-pink" style="--i:33" cx="183.5" cy="195.7" r="3"/>
+<circle class="sdot k-pink" style="--i:34" cx="183.1" cy="220.9" r="3"/>
+<circle class="sdot k-pink" style="--i:35" cx="183.7" cy="236.8" r="3"/>
+<circle class="sdot k-pink" style="--i:36" cx="183.5" cy="294.4" r="3"/>
+<circle class="sdot k-pink" style="--i:37" cx="486.7" cy="113.2" r="3"/>
+<circle class="sdot k-pink" style="--i:38" cx="183.7" cy="230.6" r="3"/>
+<circle class="sdot k-grey" style="--i:39" cx="184.3" cy="160.7" r="3"/>
+<circle class="sdot k-pink" style="--i:0" cx="485.0" cy="161.2" r="3"/>
+<circle class="sdot k-pink" style="--i:1" cx="185.0" cy="207.2" r="3"/>
+<circle class="sdot k-pink" style="--i:2" cx="485.8" cy="131.0" r="3"/>
+<circle class="sdot k-pink" style="--i:3" cx="184.1" cy="200.0" r="3"/>
+<circle class="sdot k-pink" style="--i:4" cx="485.7" cy="116.4" r="3"/>
+<circle class="sdot k-pink" style="--i:5" cx="485.6" cy="147.1" r="3"/>
+<circle class="sdot k-grey" style="--i:6" cx="484.7" cy="212.8" r="3"/>
+<circle class="sdot k-pink" style="--i:7" cx="185.9" cy="245.3" r="3"/>
+<circle class="sdot k-pink" style="--i:8" cx="185.2" cy="212.3" r="3"/>
+<circle class="sdot k-pink" style="--i:9" cx="484.4" cy="130.4" r="3"/>
+<circle class="sdot k-grey" style="--i:10" cx="484.8" cy="195.4" r="3"/>
+<circle class="sdot k-pink" style="--i:11" cx="484.8" cy="158.0" r="3"/>
+<circle class="sdot k-pink" style="--i:12" cx="185.4" cy="225.9" r="3"/>
+<circle class="sdot k-grey" style="--i:13" cx="185.2" cy="160.2" r="3"/>
+<circle class="sdot k-pink" style="--i:14" cx="185.5" cy="209.4" r="3"/>
+<circle class="sdot k-pink" style="--i:15" cx="185.6" cy="305.0" r="3"/>
+<circle class="sdot k-pink" style="--i:16" cx="186.0" cy="262.3" r="3"/>
+<circle class="sdot k-pink" style="--i:17" cx="186.1" cy="253.5" r="3"/>
+<circle class="sdot k-grey" style="--i:18" cx="484.0" cy="207.5" r="3"/>
+<circle class="sdot k-pink" style="--i:19" cx="483.7" cy="123.0" r="3"/>
+<circle class="sdot k-pink" style="--i:20" cx="483.0" cy="120.8" r="3"/>
+<circle class="sdot k-pink" style="--i:21" cx="483.7" cy="168.8" r="3"/>
+<circle class="sdot k-pink" style="--i:22" cx="186.4" cy="286.8" r="3"/>
+<circle class="sdot k-pink" style="--i:23" cx="484.0" cy="182.6" r="3"/>
+<circle class="sdot k-pink" style="--i:24" cx="482.3" cy="177.8" r="3"/>
+<circle class="sdot k-pink" style="--i:25" cx="483.0" cy="159.2" r="3"/>
+<circle class="sdot k-pink" style="--i:26" cx="186.4" cy="292.3" r="3"/>
+<circle class="sdot k-pink" style="--i:27" cx="186.7" cy="213.9" r="3"/>
+<circle class="sdot k-pink" style="--i:28" cx="483.0" cy="140.0" r="3"/>
+<circle class="sdot k-grey" style="--i:29" cx="187.0" cy="186.2" r="3"/>
+<circle class="sdot k-grey" style="--i:30" cx="482.4" cy="229.6" r="3"/>
+<circle class="sdot k-grey" style="--i:31" cx="482.8" cy="213.5" r="3"/>
+<circle class="sdot k-pink" style="--i:32" cx="187.4" cy="252.5" r="3"/>
+<circle class="sdot k-grey" style="--i:33" cx="187.7" cy="193.9" r="3"/>
+<circle class="sdot k-pink" style="--i:34" cx="187.3" cy="231.4" r="3"/>
+<circle class="sdot k-pink" style="--i:35" cx="483.0" cy="153.1" r="3"/>
+<circle class="sdot k-grey" style="--i:36" cx="187.8" cy="144.0" r="3"/>
+<circle class="sdot k-pink" style="--i:37" cx="481.4" cy="108.3" r="3"/>
+<circle class="sdot k-pink" style="--i:38" cx="187.8" cy="216.3" r="3"/>
+<circle class="sdot k-pink" style="--i:39" cx="188.5" cy="235.2" r="3"/>
+<circle class="sdot k-pink" style="--i:0" cx="188.5" cy="239.9" r="3"/>
+<circle class="sdot k-grey" style="--i:1" cx="189.1" cy="191.9" r="3"/>
+<circle class="sdot k-grey" style="--i:2" cx="481.6" cy="234.7" r="3"/>
+<circle class="sdot k-grey" style="--i:3" cx="188.4" cy="194.9" r="3"/>
+<circle class="sdot k-pink" style="--i:4" cx="188.5" cy="215.5" r="3"/>
+<circle class="sdot k-pink" style="--i:5" cx="189.0" cy="241.4" r="3"/>
+<circle class="sdot k-pink" style="--i:6" cx="480.6" cy="179.8" r="3"/>
+<circle class="sdot k-pink" style="--i:7" cx="481.6" cy="140.0" r="3"/>
+<circle class="sdot k-pink" style="--i:8" cx="188.7" cy="263.2" r="3"/>
+<circle class="sdot k-pink" style="--i:9" cx="188.2" cy="235.2" r="3"/>
+<circle class="sdot k-pink" style="--i:10" cx="480.6" cy="160.0" r="3"/>
+<circle class="sdot k-pink" style="--i:11" cx="189.0" cy="255.2" r="3"/>
+<circle class="sdot k-pink" style="--i:12" cx="189.1" cy="240.1" r="3"/>
+<circle class="sdot k-pink" style="--i:13" cx="189.1" cy="244.8" r="3"/>
+<circle class="sdot k-pink" style="--i:14" cx="480.4" cy="97.2" r="3"/>
+<circle class="sdot k-pink" style="--i:15" cx="480.7" cy="155.8" r="3"/>
+<circle class="sdot k-pink" style="--i:16" cx="190.5" cy="269.9" r="3"/>
+<circle class="sdot k-grey" style="--i:17" cx="189.4" cy="191.5" r="3"/>
+<circle class="sdot k-pink" style="--i:18" cx="190.6" cy="262.3" r="3"/>
+<circle class="sdot k-grey" style="--i:19" cx="190.9" cy="187.3" r="3"/>
+<circle class="sdot k-pink" style="--i:20" cx="190.5" cy="217.2" r="3"/>
+<circle class="sdot k-pink" style="--i:21" cx="479.5" cy="126.1" r="3"/>
+<circle class="sdot k-pink" style="--i:22" cx="479.2" cy="182.9" r="3"/>
+<circle class="sdot k-pink" style="--i:23" cx="479.4" cy="135.2" r="3"/>
+<circle class="sdot k-pink" style="--i:24" cx="190.6" cy="272.2" r="3"/>
+<circle class="sdot k-grey" style="--i:25" cx="478.4" cy="196.0" r="3"/>
+<circle class="sdot k-grey" style="--i:26" cx="478.7" cy="227.3" r="3"/>
+<circle class="sdot k-pink" style="--i:27" cx="190.3" cy="221.4" r="3"/>
+<circle class="sdot k-pink" style="--i:28" cx="191.2" cy="196.4" r="3"/>
+<circle class="sdot k-pink" style="--i:29" cx="478.3" cy="121.7" r="3"/>
+<circle class="sdot k-pink" style="--i:30" cx="191.9" cy="241.0" r="3"/>
+<circle class="sdot k-pink" style="--i:31" cx="191.9" cy="217.6" r="3"/>
+<circle class="sdot k-grey" style="--i:32" cx="192.0" cy="176.2" r="3"/>
+<circle class="sdot k-pink" style="--i:33" cx="477.2" cy="161.0" r="3"/>
+<circle class="sdot k-pink" style="--i:34" cx="478.7" cy="152.4" r="3"/>
+<circle class="sdot k-pink" style="--i:35" cx="478.0" cy="184.1" r="3"/>
+<circle class="sdot k-pink" style="--i:36" cx="478.4" cy="150.5" r="3"/>
+<circle class="sdot k-pink" style="--i:37" cx="478.2" cy="99.6" r="3"/>
+<circle class="sdot k-pink" style="--i:38" cx="192.6" cy="203.0" r="3"/>
+<circle class="sdot k-pink" style="--i:39" cx="192.6" cy="219.9" r="3"/>
+<circle class="sdot k-grey" style="--i:0" cx="192.0" cy="146.3" r="3"/>
+<circle class="sdot k-pink" style="--i:1" cx="477.6" cy="176.6" r="3"/>
+<circle class="sdot k-pink" style="--i:2" cx="477.7" cy="151.7" r="3"/>
+<circle class="sdot k-pink" style="--i:3" cx="193.5" cy="230.9" r="3"/>
+<circle class="sdot k-pink" style="--i:4" cx="477.3" cy="149.0" r="3"/>
+<circle class="sdot k-pink" style="--i:5" cx="477.4" cy="137.5" r="3"/>
+<circle class="sdot k-pink" style="--i:6" cx="192.8" cy="234.3" r="3"/>
+<circle class="sdot k-pink" style="--i:7" cx="193.3" cy="225.8" r="3"/>
+<circle class="sdot k-pink" style="--i:8" cx="192.9" cy="226.3" r="3"/>
+<circle class="sdot k-pink" style="--i:9" cx="476.4" cy="185.4" r="3"/>
+<circle class="sdot k-grey" style="--i:10" cx="476.5" cy="196.7" r="3"/>
+<circle class="sdot k-grey" style="--i:11" cx="193.3" cy="173.2" r="3"/>
+<circle class="sdot k-pink" style="--i:12" cx="193.7" cy="211.6" r="3"/>
+<circle class="sdot k-pink" style="--i:13" cx="193.5" cy="223.7" r="3"/>
+<circle class="sdot k-pink" style="--i:14" cx="193.5" cy="210.5" r="3"/>
+<circle class="sdot k-pink" style="--i:15" cx="477.1" cy="184.0" r="3"/>
+<circle class="sdot k-pink" style="--i:16" cx="476.6" cy="170.5" r="3"/>
+<circle class="sdot k-pink" style="--i:17" cx="193.9" cy="208.3" r="3"/>
+<circle class="sdot k-pink" style="--i:18" cx="193.6" cy="229.6" r="3"/>
+<circle class="sdot k-pink" style="--i:19" cx="193.8" cy="218.1" r="3"/>
+<circle class="sdot k-pink" style="--i:20" cx="476.4" cy="162.7" r="3"/>
+<circle class="sdot k-pink" style="--i:21" cx="476.3" cy="173.0" r="3"/>
+<circle class="sdot k-pink" style="--i:22" cx="193.7" cy="235.6" r="3"/>
+<circle class="sdot k-pink" style="--i:23" cx="475.4" cy="132.0" r="3"/>
+<circle class="sdot k-pink" style="--i:24" cx="194.3" cy="215.8" r="3"/>
+<circle class="sdot k-pink" style="--i:25" cx="194.6" cy="266.8" r="3"/>
+<circle class="sdot k-pink" style="--i:26" cx="475.7" cy="160.8" r="3"/>
+<circle class="sdot k-pink" style="--i:27" cx="194.7" cy="273.6" r="3"/>
+<circle class="sdot k-pink" style="--i:28" cx="475.4" cy="165.6" r="3"/>
+<circle class="sdot k-pink" style="--i:29" cx="194.7" cy="223.1" r="3"/>
+<circle class="sdot k-pink" style="--i:30" cx="475.2" cy="100.7" r="3"/>
+<circle class="sdot k-pink" style="--i:31" cx="195.0" cy="248.5" r="3"/>
+<circle class="sdot k-pink" style="--i:32" cx="194.9" cy="215.0" r="3"/>
+<circle class="sdot k-pink" style="--i:33" cx="475.3" cy="149.1" r="3"/>
+<circle class="sdot k-pink" style="--i:34" cx="474.8" cy="122.4" r="3"/>
+<circle class="sdot k-pink" style="--i:35" cx="475.3" cy="124.4" r="3"/>
+<circle class="sdot k-pink" style="--i:36" cx="195.2" cy="226.9" r="3"/>
+<circle class="sdot k-pink" style="--i:37" cx="474.0" cy="70.6" r="3"/>
+<circle class="sdot k-pink" style="--i:38" cx="474.4" cy="158.6" r="3"/>
+<circle class="sdot k-pink" style="--i:39" cx="194.8" cy="281.0" r="3"/>
+<circle class="sdot k-grey" style="--i:0" cx="195.7" cy="191.8" r="3"/>
+<circle class="sdot k-pink" style="--i:1" cx="474.1" cy="194.6" r="3"/>
+<circle class="sdot k-pink" style="--i:2" cx="195.8" cy="231.0" r="3"/>
+<circle class="sdot k-pink" style="--i:3" cx="196.5" cy="195.9" r="3"/>
+<circle class="sdot k-pink" style="--i:4" cx="474.3" cy="190.3" r="3"/>
+<circle class="sdot k-grey" style="--i:5" cx="196.1" cy="180.0" r="3"/>
+<circle class="sdot k-pink" style="--i:6" cx="474.1" cy="174.8" r="3"/>
+<circle class="sdot k-pink" style="--i:7" cx="196.3" cy="250.4" r="3"/>
+<circle class="sdot k-grey" style="--i:8" cx="196.3" cy="184.5" r="3"/>
+<circle class="sdot k-pink" style="--i:9" cx="196.5" cy="214.0" r="3"/>
+<circle class="sdot k-pink" style="--i:10" cx="473.5" cy="125.5" r="3"/>
+<circle class="sdot k-grey" style="--i:11" cx="473.6" cy="212.4" r="3"/>
+<circle class="sdot k-grey" style="--i:12" cx="473.6" cy="229.0" r="3"/>
+<circle class="sdot k-pink" style="--i:13" cx="473.9" cy="148.4" r="3"/>
+<circle class="sdot k-pink" style="--i:14" cx="473.1" cy="164.3" r="3"/>
+<circle class="sdot k-pink" style="--i:15" cx="472.6" cy="146.8" r="3"/>
+<circle class="sdot k-pink" style="--i:16" cx="473.7" cy="128.8" r="3"/>
+<circle class="sdot k-pink" style="--i:17" cx="473.0" cy="173.9" r="3"/>
+<circle class="sdot k-pink" style="--i:18" cx="473.4" cy="123.5" r="3"/>
+<circle class="sdot k-grey" style="--i:19" cx="472.9" cy="195.5" r="3"/>
+<circle class="sdot k-grey" style="--i:20" cx="196.9" cy="188.2" r="3"/>
+<circle class="sdot k-pink" style="--i:21" cx="197.0" cy="270.4" r="3"/>
+<circle class="sdot k-pink" style="--i:22" cx="473.0" cy="178.8" r="3"/>
+<circle class="sdot k-pink" style="--i:23" cx="472.9" cy="184.5" r="3"/>
+<circle class="sdot k-pink" style="--i:24" cx="472.7" cy="140.7" r="3"/>
+<circle class="sdot k-pink" style="--i:25" cx="197.3" cy="236.0" r="3"/>
+<circle class="sdot k-pink" style="--i:26" cx="196.7" cy="200.7" r="3"/>
+<circle class="sdot k-pink" style="--i:27" cx="197.2" cy="254.1" r="3"/>
+<circle class="sdot k-pink" style="--i:28" cx="473.2" cy="187.5" r="3"/>
+<circle class="sdot k-pink" style="--i:29" cx="472.4" cy="141.7" r="3"/>
+<circle class="sdot k-pink" style="--i:30" cx="197.3" cy="228.2" r="3"/>
+<circle class="sdot k-pink" style="--i:31" cx="197.6" cy="261.5" r="3"/>
+<circle class="sdot k-pink" style="--i:32" cx="472.2" cy="154.5" r="3"/>
+<circle class="sdot k-pink" style="--i:33" cx="198.0" cy="208.8" r="3"/>
+<circle class="sdot k-pink" style="--i:34" cx="197.7" cy="219.6" r="3"/>
+<circle class="sdot k-pink" style="--i:35" cx="197.8" cy="214.9" r="3"/>
+<circle class="sdot k-grey" style="--i:36" cx="197.4" cy="186.8" r="3"/>
+<circle class="sdot k-pink" style="--i:37" cx="472.4" cy="176.8" r="3"/>
+<circle class="sdot k-pink" style="--i:38" cx="472.6" cy="154.5" r="3"/>
+<circle class="sdot k-pink" style="--i:39" cx="198.2" cy="266.6" r="3"/>
+<circle class="sdot k-pink" style="--i:0" cx="197.0" cy="231.5" r="3"/>
+<circle class="sdot k-pink" style="--i:1" cx="472.4" cy="156.9" r="3"/>
+<circle class="sdot k-grey" style="--i:2" cx="471.8" cy="207.4" r="3"/>
+<circle class="sdot k-grey" style="--i:3" cx="197.9" cy="157.2" r="3"/>
+<circle class="sdot k-pink" style="--i:4" cx="198.0" cy="204.7" r="3"/>
+<circle class="sdot k-pink" style="--i:5" cx="198.0" cy="207.1" r="3"/>
+<circle class="sdot k-pink" style="--i:6" cx="472.2" cy="162.6" r="3"/>
+<circle class="sdot k-pink" style="--i:7" cx="199.0" cy="252.1" r="3"/>
+<circle class="sdot k-pink" style="--i:8" cx="472.4" cy="145.9" r="3"/>
+<circle class="sdot k-grey" style="--i:9" cx="471.9" cy="233.0" r="3"/>
+<circle class="sdot k-pink" style="--i:10" cx="471.5" cy="98.2" r="3"/>
+<circle class="sdot k-pink" style="--i:11" cx="472.0" cy="125.3" r="3"/>
+<circle class="sdot k-pink" style="--i:12" cx="198.4" cy="226.4" r="3"/>
+<circle class="sdot k-pink" style="--i:13" cx="471.2" cy="163.9" r="3"/>
+<circle class="sdot k-grey" style="--i:14" cx="471.8" cy="220.6" r="3"/>
+<circle class="sdot k-pink" style="--i:15" cx="472.3" cy="191.7" r="3"/>
+<circle class="sdot k-grey" style="--i:16" cx="471.6" cy="204.0" r="3"/>
+<circle class="sdot k-pink" style="--i:17" cx="471.4" cy="179.7" r="3"/>
+<circle class="sdot k-pink" style="--i:18" cx="470.8" cy="161.2" r="3"/>
+<circle class="sdot k-pink" style="--i:19" cx="199.2" cy="222.0" r="3"/>
+<circle class="sdot k-pink" style="--i:20" cx="198.6" cy="218.1" r="3"/>
+<circle class="sdot k-pink" style="--i:21" cx="199.0" cy="253.5" r="3"/>
+<circle class="sdot k-pink" style="--i:22" cx="471.3" cy="160.7" r="3"/>
+<circle class="sdot k-pink" style="--i:23" cx="470.4" cy="176.8" r="3"/>
+<circle class="sdot k-pink" style="--i:24" cx="199.3" cy="221.2" r="3"/>
+<circle class="sdot k-pink" style="--i:25" cx="199.7" cy="202.8" r="3"/>
+<circle class="sdot k-pink" style="--i:26" cx="470.4" cy="142.8" r="3"/>
+<circle class="sdot k-pink" style="--i:27" cx="199.6" cy="208.4" r="3"/>
+<circle class="sdot k-pink" style="--i:28" cx="199.2" cy="203.4" r="3"/>
+<circle class="sdot k-pink" style="--i:29" cx="470.4" cy="191.4" r="3"/>
+<circle class="sdot k-grey" style="--i:30" cx="199.5" cy="171.3" r="3"/>
+<circle class="sdot k-pink" style="--i:31" cx="199.5" cy="205.3" r="3"/>
+<circle class="sdot k-pink" style="--i:32" cx="199.4" cy="225.3" r="3"/>
+<circle class="sdot k-pink" style="--i:33" cx="470.0" cy="117.9" r="3"/>
+<circle class="sdot k-pink" style="--i:34" cx="200.3" cy="238.4" r="3"/>
+<circle class="sdot k-pink" style="--i:35" cx="199.5" cy="266.1" r="3"/>
+<circle class="sdot k-pink" style="--i:36" cx="469.2" cy="133.1" r="3"/>
+<circle class="sdot k-pink" style="--i:37" cx="469.8" cy="129.9" r="3"/>
+<circle class="sdot k-pink" style="--i:38" cx="469.5" cy="116.0" r="3"/>
+<circle class="sdot k-pink" style="--i:39" cx="199.7" cy="242.8" r="3"/>
+<circle class="sdot k-pink" style="--i:0" cx="200.2" cy="199.5" r="3"/>
+<circle class="sdot k-pink" style="--i:1" cx="200.5" cy="238.6" r="3"/>
+<circle class="sdot k-pink" style="--i:2" cx="469.8" cy="178.3" r="3"/>
+<circle class="sdot k-pink" style="--i:3" cx="200.3" cy="250.0" r="3"/>
+<circle class="sdot k-pink" style="--i:4" cx="469.8" cy="162.2" r="3"/>
+<circle class="sdot k-pink" style="--i:5" cx="469.3" cy="184.0" r="3"/>
+<circle class="sdot k-pink" style="--i:6" cx="200.5" cy="222.1" r="3"/>
+<circle class="sdot k-pink" style="--i:7" cx="200.2" cy="210.3" r="3"/>
+<circle class="sdot k-pink" style="--i:8" cx="469.5" cy="148.0" r="3"/>
+<circle class="sdot k-grey" style="--i:9" cx="200.5" cy="178.4" r="3"/>
+<circle class="sdot k-pink" style="--i:10" cx="469.3" cy="194.6" r="3"/>
+<circle class="sdot k-pink" style="--i:11" cx="469.6" cy="174.5" r="3"/>
+<circle class="sdot k-pink" style="--i:12" cx="469.8" cy="147.6" r="3"/>
+<circle class="sdot k-grey" style="--i:13" cx="200.9" cy="186.5" r="3"/>
+<circle class="sdot k-pink" style="--i:14" cx="468.8" cy="153.9" r="3"/>
+<circle class="sdot k-pink" style="--i:15" cx="201.1" cy="273.7" r="3"/>
+<circle class="sdot k-grey" style="--i:16" cx="201.0" cy="183.8" r="3"/>
+<circle class="sdot k-grey" style="--i:17" cx="201.4" cy="119.7" r="3"/>
+<circle class="sdot k-grey" style="--i:18" cx="468.3" cy="225.2" r="3"/>
+<circle class="sdot k-pink" style="--i:19" cx="469.0" cy="144.2" r="3"/>
+<circle class="sdot k-pink" style="--i:20" cx="468.9" cy="146.7" r="3"/>
+<circle class="sdot k-pink" style="--i:21" cx="469.1" cy="133.8" r="3"/>
+<circle class="sdot k-pink" style="--i:22" cx="201.1" cy="250.2" r="3"/>
+<circle class="sdot k-pink" style="--i:23" cx="200.6" cy="254.7" r="3"/>
+<circle class="sdot k-pink" style="--i:24" cx="469.0" cy="181.8" r="3"/>
+<circle class="sdot k-pink" style="--i:25" cx="468.7" cy="107.7" r="3"/>
+<circle class="sdot k-pink" style="--i:26" cx="201.7" cy="269.1" r="3"/>
+<circle class="sdot k-grey" style="--i:27" cx="201.2" cy="177.8" r="3"/>
+<circle class="sdot k-pink" style="--i:28" cx="469.2" cy="115.4" r="3"/>
+<circle class="sdot k-pink" style="--i:29" cx="468.9" cy="161.4" r="3"/>
+<circle class="sdot k-pink" style="--i:30" cx="468.4" cy="171.3" r="3"/>
+<circle class="sdot k-grey" style="--i:31" cx="468.2" cy="196.0" r="3"/>
+<circle class="sdot k-pink" style="--i:32" cx="468.8" cy="181.6" r="3"/>
+<circle class="sdot k-pink" style="--i:33" cx="468.3" cy="183.2" r="3"/>
+<circle class="sdot k-pink" style="--i:34" cx="201.5" cy="240.6" r="3"/>
+<circle class="sdot k-pink" style="--i:35" cx="202.3" cy="199.2" r="3"/>
+<circle class="sdot k-pink" style="--i:36" cx="202.3" cy="223.3" r="3"/>
+<circle class="sdot k-pink" style="--i:37" cx="468.3" cy="119.5" r="3"/>
+<circle class="sdot k-pink" style="--i:38" cx="468.1" cy="180.4" r="3"/>
+<circle class="sdot k-pink" style="--i:39" cx="468.5" cy="136.7" r="3"/>
+<circle class="sdot k-pink" style="--i:0" cx="201.6" cy="197.2" r="3"/>
+<circle class="sdot k-pink" style="--i:1" cx="202.2" cy="225.3" r="3"/>
+<circle class="sdot k-pink" style="--i:2" cx="468.4" cy="150.4" r="3"/>
+<circle class="sdot k-grey" style="--i:3" cx="468.2" cy="210.3" r="3"/>
+<circle class="sdot k-grey" style="--i:4" cx="202.6" cy="173.7" r="3"/>
+<circle class="sdot k-pink" style="--i:5" cx="202.2" cy="247.5" r="3"/>
+<circle class="sdot k-pink" style="--i:6" cx="467.6" cy="134.9" r="3"/>
+<circle class="sdot k-pink" style="--i:7" cx="467.7" cy="168.3" r="3"/>
+<circle class="sdot k-pink" style="--i:8" cx="202.6" cy="314.2" r="3"/>
+<circle class="sdot k-pink" style="--i:9" cx="467.6" cy="144.4" r="3"/>
+<circle class="sdot k-grey" style="--i:10" cx="202.7" cy="161.2" r="3"/>
+<circle class="sdot k-pink" style="--i:11" cx="202.7" cy="247.1" r="3"/>
+<circle class="sdot k-pink" style="--i:12" cx="467.5" cy="183.7" r="3"/>
+<circle class="sdot k-pink" style="--i:13" cx="467.0" cy="171.2" r="3"/>
+<circle class="sdot k-grey" style="--i:14" cx="467.3" cy="228.2" r="3"/>
+<circle class="sdot k-pink" style="--i:15" cx="467.4" cy="126.6" r="3"/>
+<circle class="sdot k-pink" style="--i:16" cx="467.2" cy="153.8" r="3"/>
+<circle class="sdot k-pink" style="--i:17" cx="203.5" cy="210.8" r="3"/>
+<circle class="sdot k-grey" style="--i:18" cx="467.0" cy="251.8" r="3"/>
+<circle class="sdot k-grey" style="--i:19" cx="467.2" cy="200.2" r="3"/>
+<circle class="sdot k-pink" style="--i:20" cx="466.9" cy="189.0" r="3"/>
+<circle class="sdot k-pink" style="--i:21" cx="466.9" cy="173.4" r="3"/>
+<circle class="sdot k-pink" style="--i:22" cx="467.0" cy="173.5" r="3"/>
+<circle class="sdot k-pink" style="--i:23" cx="203.2" cy="233.1" r="3"/>
+<circle class="sdot k-grey" style="--i:24" cx="202.7" cy="184.8" r="3"/>
+<circle class="sdot k-pink" style="--i:25" cx="203.1" cy="220.8" r="3"/>
+<circle class="sdot k-grey" style="--i:26" cx="466.1" cy="196.4" r="3"/>
+<circle class="sdot k-pink" style="--i:27" cx="203.0" cy="279.1" r="3"/>
+<circle class="sdot k-pink" style="--i:28" cx="203.7" cy="218.6" r="3"/>
+<circle class="sdot k-pink" style="--i:29" cx="467.0" cy="183.5" r="3"/>
+<circle class="sdot k-pink" style="--i:30" cx="466.3" cy="160.2" r="3"/>
+<circle class="sdot k-pink" style="--i:31" cx="203.3" cy="253.3" r="3"/>
+<circle class="sdot k-pink" style="--i:32" cx="465.9" cy="169.9" r="3"/>
+<circle class="sdot k-pink" style="--i:33" cx="203.9" cy="253.6" r="3"/>
+<circle class="sdot k-pink" style="--i:34" cx="203.9" cy="252.5" r="3"/>
+<circle class="sdot k-pink" style="--i:35" cx="203.8" cy="203.2" r="3"/>
+<circle class="sdot k-pink" style="--i:36" cx="465.7" cy="61.4" r="3"/>
+<circle class="sdot k-pink" style="--i:37" cx="466.8" cy="146.5" r="3"/>
+<circle class="sdot k-pink" style="--i:38" cx="466.8" cy="179.4" r="3"/>
+<circle class="sdot k-pink" style="--i:39" cx="204.1" cy="198.3" r="3"/>
+<circle class="sdot k-pink" style="--i:0" cx="466.5" cy="153.3" r="3"/>
+<circle class="sdot k-pink" style="--i:1" cx="465.8" cy="192.6" r="3"/>
+<circle class="sdot k-pink" style="--i:2" cx="204.5" cy="231.1" r="3"/>
+<circle class="sdot k-pink" style="--i:3" cx="203.7" cy="228.4" r="3"/>
+<circle class="sdot k-pink" style="--i:4" cx="465.9" cy="177.0" r="3"/>
+<circle class="sdot k-pink" style="--i:5" cx="466.1" cy="149.2" r="3"/>
+<circle class="sdot k-grey" style="--i:6" cx="466.7" cy="197.5" r="3"/>
+<circle class="sdot k-grey" style="--i:7" cx="466.2" cy="196.9" r="3"/>
+<circle class="sdot k-pink" style="--i:8" cx="204.1" cy="292.3" r="3"/>
+<circle class="sdot k-pink" style="--i:9" cx="465.8" cy="184.5" r="3"/>
+<circle class="sdot k-pink" style="--i:10" cx="204.0" cy="207.8" r="3"/>
+<circle class="sdot k-grey" style="--i:11" cx="204.5" cy="191.4" r="3"/>
+<circle class="sdot k-pink" style="--i:12" cx="204.3" cy="222.2" r="3"/>
+<circle class="sdot k-pink" style="--i:13" cx="466.0" cy="182.2" r="3"/>
+<circle class="sdot k-pink" style="--i:14" cx="204.3" cy="237.0" r="3"/>
+<circle class="sdot k-grey" style="--i:15" cx="465.0" cy="202.6" r="3"/>
+<circle class="sdot k-pink" style="--i:16" cx="465.5" cy="155.5" r="3"/>
+<circle class="sdot k-pink" style="--i:17" cx="204.4" cy="207.5" r="3"/>
+<circle class="sdot k-pink" style="--i:18" cx="465.2" cy="178.6" r="3"/>
+<circle class="sdot k-pink" style="--i:19" cx="205.0" cy="218.9" r="3"/>
+<circle class="sdot k-pink" style="--i:20" cx="204.6" cy="248.4" r="3"/>
+<circle class="sdot k-pink" style="--i:21" cx="205.0" cy="226.4" r="3"/>
+<circle class="sdot k-pink" style="--i:22" cx="465.2" cy="178.4" r="3"/>
+<circle class="sdot k-grey" style="--i:23" cx="204.9" cy="145.5" r="3"/>
+<circle class="sdot k-pink" style="--i:24" cx="205.2" cy="243.9" r="3"/>
+<circle class="sdot k-pink" style="--i:25" cx="205.0" cy="244.0" r="3"/>
+<circle class="sdot k-pink" style="--i:26" cx="465.1" cy="182.9" r="3"/>
+<circle class="sdot k-pink" style="--i:27" cx="464.8" cy="189.9" r="3"/>
+<circle class="sdot k-pink" style="--i:28" cx="205.3" cy="256.6" r="3"/>
+<circle class="sdot k-pink" style="--i:29" cx="464.4" cy="161.2" r="3"/>
+<circle class="sdot k-grey" style="--i:30" cx="205.3" cy="189.7" r="3"/>
+<circle class="sdot k-pink" style="--i:31" cx="464.4" cy="144.6" r="3"/>
+<circle class="sdot k-pink" style="--i:32" cx="464.4" cy="138.1" r="3"/>
+<circle class="sdot k-grey" style="--i:33" cx="465.1" cy="240.3" r="3"/>
+<circle class="sdot k-pink" style="--i:34" cx="465.0" cy="193.9" r="3"/>
+<circle class="sdot k-pink" style="--i:35" cx="464.1" cy="162.0" r="3"/>
+<circle class="sdot k-pink" style="--i:36" cx="465.1" cy="187.0" r="3"/>
+<circle class="sdot k-pink" style="--i:37" cx="204.9" cy="241.3" r="3"/>
+<circle class="sdot k-pink" style="--i:38" cx="206.2" cy="265.2" r="3"/>
+<circle class="sdot k-pink" style="--i:39" cx="205.9" cy="216.5" r="3"/>
+<circle class="sdot k-pink" style="--i:0" cx="205.3" cy="195.2" r="3"/>
+<circle class="sdot k-pink" style="--i:1" cx="205.0" cy="215.8" r="3"/>
+<circle class="sdot k-pink" style="--i:2" cx="464.7" cy="122.7" r="3"/>
+<circle class="sdot k-pink" style="--i:3" cx="463.9" cy="161.8" r="3"/>
+<circle class="sdot k-pink" style="--i:4" cx="206.0" cy="223.0" r="3"/>
+<circle class="sdot k-pink" style="--i:5" cx="464.3" cy="157.0" r="3"/>
+<circle class="sdot k-pink" style="--i:6" cx="464.4" cy="124.0" r="3"/>
+<circle class="sdot k-pink" style="--i:7" cx="464.7" cy="194.6" r="3"/>
+<circle class="sdot k-pink" style="--i:8" cx="464.2" cy="133.0" r="3"/>
+<circle class="sdot k-pink" style="--i:9" cx="206.1" cy="229.4" r="3"/>
+<circle class="sdot k-pink" style="--i:10" cx="206.0" cy="211.6" r="3"/>
+<circle class="sdot k-pink" style="--i:11" cx="463.6" cy="192.9" r="3"/>
+<circle class="sdot k-pink" style="--i:12" cx="206.5" cy="219.6" r="3"/>
+<circle class="sdot k-pink" style="--i:13" cx="463.8" cy="192.5" r="3"/>
+<circle class="sdot k-pink" style="--i:14" cx="464.1" cy="169.8" r="3"/>
+<circle class="sdot k-pink" style="--i:15" cx="463.8" cy="181.4" r="3"/>
+<circle class="sdot k-pink" style="--i:16" cx="464.4" cy="177.0" r="3"/>
+<circle class="sdot k-pink" style="--i:17" cx="463.6" cy="142.8" r="3"/>
+<circle class="sdot k-pink" style="--i:18" cx="463.4" cy="126.2" r="3"/>
+<circle class="sdot k-pink" style="--i:19" cx="206.2" cy="266.2" r="3"/>
+<circle class="sdot k-pink" style="--i:20" cx="206.6" cy="201.5" r="3"/>
+<circle class="sdot k-pink" style="--i:21" cx="463.4" cy="166.3" r="3"/>
+<circle class="sdot k-pink" style="--i:22" cx="206.0" cy="234.4" r="3"/>
+<circle class="sdot k-pink" style="--i:23" cx="206.4" cy="272.1" r="3"/>
+<circle class="sdot k-pink" style="--i:24" cx="463.8" cy="145.5" r="3"/>
+<circle class="sdot k-pink" style="--i:25" cx="464.1" cy="133.2" r="3"/>
+<circle class="sdot k-grey" style="--i:26" cx="206.5" cy="168.1" r="3"/>
+<circle class="sdot k-pink" style="--i:27" cx="206.4" cy="242.4" r="3"/>
+<circle class="sdot k-pink" style="--i:28" cx="463.1" cy="168.0" r="3"/>
+<circle class="sdot k-pink" style="--i:29" cx="206.4" cy="224.5" r="3"/>
+<circle class="sdot k-pink" style="--i:30" cx="206.8" cy="211.1" r="3"/>
+<circle class="sdot k-pink" style="--i:31" cx="206.4" cy="217.6" r="3"/>
+<circle class="sdot k-pink" style="--i:32" cx="206.7" cy="195.1" r="3"/>
+<circle class="sdot k-grey" style="--i:33" cx="206.6" cy="157.5" r="3"/>
+<circle class="sdot k-pink" style="--i:34" cx="462.9" cy="128.6" r="3"/>
+<circle class="sdot k-grey" style="--i:35" cx="206.6" cy="176.6" r="3"/>
+<circle class="sdot k-grey" style="--i:36" cx="206.7" cy="178.6" r="3"/>
+<circle class="sdot k-pink" style="--i:37" cx="207.0" cy="256.7" r="3"/>
+<circle class="sdot k-pink" style="--i:38" cx="462.8" cy="169.5" r="3"/>
+<circle class="sdot k-pink" style="--i:39" cx="462.3" cy="147.1" r="3"/>
+<circle class="sdot k-pink" style="--i:0" cx="462.4" cy="159.8" r="3"/>
+<circle class="sdot k-pink" style="--i:1" cx="462.7" cy="107.3" r="3"/>
+<circle class="sdot k-pink" style="--i:2" cx="463.0" cy="134.3" r="3"/>
+<circle class="sdot k-pink" style="--i:3" cx="463.0" cy="79.9" r="3"/>
+<circle class="sdot k-pink" style="--i:4" cx="207.0" cy="235.5" r="3"/>
+<circle class="sdot k-pink" style="--i:5" cx="207.7" cy="199.1" r="3"/>
+<circle class="sdot k-pink" style="--i:6" cx="207.6" cy="217.1" r="3"/>
+<circle class="sdot k-pink" style="--i:7" cx="462.7" cy="187.9" r="3"/>
+<circle class="sdot k-pink" style="--i:8" cx="207.6" cy="294.5" r="3"/>
+<circle class="sdot k-pink" style="--i:9" cx="207.4" cy="227.1" r="3"/>
+<circle class="sdot k-pink" style="--i:10" cx="462.9" cy="183.9" r="3"/>
+<circle class="sdot k-grey" style="--i:11" cx="207.8" cy="165.1" r="3"/>
+<circle class="sdot k-pink" style="--i:12" cx="462.6" cy="157.2" r="3"/>
+<circle class="sdot k-pink" style="--i:13" cx="207.5" cy="223.8" r="3"/>
+<circle class="sdot k-pink" style="--i:14" cx="462.7" cy="134.6" r="3"/>
+<circle class="sdot k-pink" style="--i:15" cx="207.9" cy="200.4" r="3"/>
+<circle class="sdot k-pink" style="--i:16" cx="207.7" cy="236.3" r="3"/>
+<circle class="sdot k-pink" style="--i:17" cx="462.0" cy="158.4" r="3"/>
+<circle class="sdot k-pink" style="--i:18" cx="208.0" cy="255.6" r="3"/>
+<circle class="sdot k-pink" style="--i:19" cx="207.0" cy="216.0" r="3"/>
+<circle class="sdot k-grey" style="--i:20" cx="462.2" cy="233.8" r="3"/>
+<circle class="sdot k-pink" style="--i:21" cx="207.7" cy="223.6" r="3"/>
+<circle class="sdot k-pink" style="--i:22" cx="462.1" cy="148.6" r="3"/>
+<circle class="sdot k-pink" style="--i:23" cx="461.9" cy="170.7" r="3"/>
+<circle class="sdot k-pink" style="--i:24" cx="207.8" cy="203.8" r="3"/>
+<circle class="sdot k-grey" style="--i:25" cx="461.8" cy="197.8" r="3"/>
+<circle class="sdot k-pink" style="--i:26" cx="208.2" cy="203.4" r="3"/>
+<circle class="sdot k-pink" style="--i:27" cx="207.6" cy="204.4" r="3"/>
+<circle class="sdot k-pink" style="--i:28" cx="208.2" cy="216.8" r="3"/>
+<circle class="sdot k-pink" style="--i:29" cx="207.7" cy="245.9" r="3"/>
+<circle class="sdot k-pink" style="--i:30" cx="207.6" cy="257.6" r="3"/>
+<circle class="sdot k-pink" style="--i:31" cx="208.2" cy="261.0" r="3"/>
+<circle class="sdot k-pink" style="--i:32" cx="208.6" cy="231.9" r="3"/>
+<circle class="sdot k-grey" style="--i:33" cx="208.4" cy="188.9" r="3"/>
+<circle class="sdot k-pink" style="--i:34" cx="462.0" cy="178.0" r="3"/>
+<circle class="sdot k-pink" style="--i:35" cx="208.2" cy="207.0" r="3"/>
+<circle class="sdot k-pink" style="--i:36" cx="461.4" cy="132.8" r="3"/>
+<circle class="sdot k-pink" style="--i:37" cx="461.6" cy="188.5" r="3"/>
+<circle class="sdot k-pink" style="--i:38" cx="461.5" cy="182.4" r="3"/>
+<circle class="sdot k-pink" style="--i:39" cx="208.3" cy="237.5" r="3"/>
+<circle class="sdot k-pink" style="--i:0" cx="207.7" cy="226.5" r="3"/>
+<circle class="sdot k-pink" style="--i:1" cx="462.2" cy="175.9" r="3"/>
+<circle class="sdot k-pink" style="--i:2" cx="461.1" cy="128.6" r="3"/>
+<circle class="sdot k-pink" style="--i:3" cx="461.7" cy="151.5" r="3"/>
+<circle class="sdot k-pink" style="--i:4" cx="208.6" cy="228.8" r="3"/>
+<circle class="sdot k-pink" style="--i:5" cx="208.3" cy="208.4" r="3"/>
+<circle class="sdot k-pink" style="--i:6" cx="461.8" cy="180.3" r="3"/>
+<circle class="sdot k-pink" style="--i:7" cx="461.4" cy="148.9" r="3"/>
+<circle class="sdot k-pink" style="--i:8" cx="208.7" cy="203.4" r="3"/>
+<circle class="sdot k-pink" style="--i:9" cx="461.2" cy="128.6" r="3"/>
+<circle class="sdot k-pink" style="--i:10" cx="208.7" cy="223.7" r="3"/>
+<circle class="sdot k-pink" style="--i:11" cx="460.7" cy="170.6" r="3"/>
+<circle class="sdot k-pink" style="--i:12" cx="461.8" cy="144.2" r="3"/>
+<circle class="sdot k-pink" style="--i:13" cx="208.8" cy="232.0" r="3"/>
+<circle class="sdot k-pink" style="--i:14" cx="208.5" cy="219.0" r="3"/>
+<circle class="sdot k-pink" style="--i:15" cx="208.8" cy="259.5" r="3"/>
+<circle class="sdot k-grey" style="--i:16" cx="208.6" cy="193.5" r="3"/>
+<circle class="sdot k-pink" style="--i:17" cx="460.9" cy="188.6" r="3"/>
+<circle class="sdot k-pink" style="--i:18" cx="461.1" cy="167.2" r="3"/>
+<circle class="sdot k-pink" style="--i:19" cx="209.1" cy="284.5" r="3"/>
+<circle class="sdot k-pink" style="--i:20" cx="461.5" cy="193.2" r="3"/>
+<circle class="sdot k-pink" style="--i:21" cx="209.1" cy="224.7" r="3"/>
+<circle class="sdot k-pink" style="--i:22" cx="209.3" cy="276.3" r="3"/>
+<circle class="sdot k-pink" style="--i:23" cx="461.5" cy="172.0" r="3"/>
+<circle class="sdot k-pink" style="--i:24" cx="461.2" cy="175.6" r="3"/>
+<circle class="ring" cx="84.1" cy="334.2" r="8"/><text class="clab" x="95.1" y="338.2">chr5 rs4916723</text>
+<circle class="ring" cx="98.2" cy="289.4" r="8"/><text class="clab" x="109.2" y="293.4">chr5 rs77960</text>
+<circle class="ring" cx="560.2" cy="35.4" r="8"/><text class="clab ctr" x="548.2" y="39.4">chr20 rs6082363</text>
+<text class="qlab" x="602" y="185.0">same direction</text><text class="qlab ql" x="68" y="215.0">same direction</text>
+</svg>
+<!-- /chart:direction -->
+    <figcaption>Each point is one of ADHD&rsquo;s 545 strongest loci (p &lt; 10<sup>&minus;4</sup>). <b>86%</b>
+    (82&ndash;88%) fall in the same&#8209;direction quadrants, against 50% if the conditions were genetically
+    unrelated. Circled: the three shared ADHD loci.</figcaption>
+  </figure>
+
+  <h3>Genetic correlation: substantial, and far from identical</h3>
+  <figure>
+<!-- chart:rg -->
+<svg class="chart rg" viewBox="0 0 680 130" role="img" aria-label="Genetic correlation 0.44, 95% interval 0.34 to 0.53, on a scale from 0 to 1">
+<line class="rgtrack" x1="40" y1="66" x2="640" y2="66"/>
+<line class="rgfill" x1="40" y1="66" x2="302.2" y2="66"/>
+<line class="fbar k-pink" x1="244.0" y1="66" x2="358.0" y2="66"/>
+<circle class="cdot k-pink" cx="302.2" cy="66" r="9"><title>rg = 0.44 (0.34–0.53)</title></circle>
+<path class="grove" d="M249.0,44 L263.0,44 L256.0,55 Z"/>
+<text class="cpt" x="302.2" y="36">this study 0.44</text>
+<text class="ct" x="256.0" y="96">Grove 2019: 0.36</text>
+<text class="ct cl" x="34" y="96">0 unrelated</text><text class="ct ctr" x="646" y="96">1 identical</text>
+</svg>
+<!-- /chart:rg -->
+    <figcaption>Cross&#8209;trait LD score regression over 1,037,661 HapMap3 SNPs: <b>r<sub>g</sub> = 0.44</b>
+    (0.34&ndash;0.53), with the earlier estimate of Grove et al. (2019). 0 means unrelated genetic risk; 1 means identical.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Takeaway</h2>
+  <div class="takeaway">
+    <p class="big">Autism and ADHD are <strong>two related conditions on a shared background</strong>, not one condition seen twice.</p>
+    <div class="two">
+      <div><b>Shared</b><p>ADHD is about nine times more likely in a child with autism, and the two share about 44% of their common&#8209;variant genetic liability.</p></div>
+      <div><b>Distinct</b><p>A genetic correlation well below 1 means they are not genetically the same condition, matching the mix of shared and differentiating loci in earlier work.</p></div>
+      <div><b>Why it matters</b><p>AuDHD is common and partly rooted in shared genetics; children with both carry both conditions and need support for each.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Reproduce</h2>
+  <p>Everything runs from public data with fixed seeds; one script downloads the inputs and one reruns every analysis and figure.</p>
+<pre><code>git clone https://github.com/dhairyab0069/biot5976
+cd biot5976
+pip install -r requirements.txt
+./get_data.sh     # NSCH 2022&ndash;2024, ADHD and autism GWAS, LD reference
+./run_all.sh      # every table and figure, about 30 minutes</code></pre>
+  <h3>Data</h3>
+  <ul>
+    <li>National Survey of Children&rsquo;s Health 2022&ndash;2024, US Census Bureau and HRSA.</li>
+    <li>ADHD GWAS: Demontis et al., <i>Nature Genetics</i> 2023 (<a href="https://doi.org/10.1038/s41588-022-01285-8">doi</a>).</li>
+    <li>Autism GWAS: Grove et al., <i>Nature Genetics</i> 2019 (<a href="https://doi.org/10.1038/s41588-019-0344-8">doi</a>).</li>
+    <li>1000 Genomes European LD scores and the HapMap3 SNP list.</li>
+  </ul>
+  <h3>Cite</h3>
+<pre><code>@misc{bhatia2026autismadhd,
+  title  = {Are Autism and ADHD Two Conditions, or Two Views of One?
+            Co-occurrence in National Survey Records and Shared Genetic Risk},
+  author = {Bhatia, Dhairya},
+  year   = {2026},
+  note   = {BIOT 5976 Directed Study, Northeastern University}
+}</code></pre>
+</section>
+
+</div>
+
+<footer class="foot"><div class="wrap">Dhairya Bhatia &middot; Northeastern University &middot; 2026</div></footer>
+<div class="ctip" id="ctip" role="status" aria-live="polite"></div>
+<script src="js/theme.js"></script>
+<script src="js/chart-tooltip.js"></script>
+<script src="js/chaos.js?v=4"></script>
+</body>
+</html>

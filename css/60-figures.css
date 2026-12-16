@@ -1,0 +1,19 @@
+/* ---------------------------------------------------------------- figures */
+figure { margin: 26px 0; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line);
+             border-radius: 9px; background: var(--panel); }
+figcaption { font-size: 13.8px; color: var(--muted); margin-top: 10px; line-height: 1.55; }
+figcaption b { color: var(--ink); }
+
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+          margin-right: 5px; vertical-align: baseline; }
+.s-blue { background: var(--blue); } .s-red { background: var(--red); }
+.s-green { background: var(--green); } .s-amber { background: var(--amber); }
+.s-pink { background: var(--pink); }
+.dotk { display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+        background: var(--surface); border: 1.4px solid var(--ink); margin-right: 5px;
+        vertical-align: -1px; }
+.mosk { display: inline-block; width: 10px; height: 10px; margin-right: 5px;
+        vertical-align: -1px; border-radius: 2px;
+        background: repeating-conic-gradient(var(--pink) 0% 25%, transparent 0% 50%) 0 0/6px 6px; }
+.s-orange { background: var(--orange); }

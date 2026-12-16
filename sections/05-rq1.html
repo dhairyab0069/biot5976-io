@@ -1,0 +1,106 @@
+
+<section>
+  <h2>RQ1 &middot; A strong, stable overlap</h2>
+  <h3>Four times more co&#8209;occurrence than chance</h3>
+  <figure>
+<!-- chart:euler -->
+<svg class="chart euler" viewBox="0 0 640 390" role="img" aria-label="Autism 4.26%, ADHD 10.78%, both 2.02% of US children">
+<g class="e-asd"><circle cx="230.0" cy="205" r="107.1" class="ef-asd"/></g>
+<g class="e-adhd"><circle cx="393.1" cy="205" r="170.4" class="ef-adhd"/></g>
+<text class="cpt" x="181.8" y="201">Autism only</text><text class="cval" x="181.8" y="219">2.24%</text>
+<text class="cpt eboth" x="279.9" y="201">Both</text><text class="cval eboth" x="279.9" y="219">2.02%</text>
+<text class="cpt" x="464.7" y="201">ADHD only</text><text class="cval" x="464.7" y="219">8.76%</text>
+<text class="elab e-asdt" x="208.6" y="85.9">Autism 4.26%</text>
+<text class="elab e-adhdt" x="393.1" y="22.6">ADHD 10.78%</text>
+</svg>
+<!-- /chart:euler -->
+    <figcaption>Weighted share of US children (NSCH 2024), circle areas drawn to scale. If autism and ADHD
+    were unrelated, 0.46% of children would have both; the observed figure is 2.02%. Nearly half of autistic
+    children (47.5%) also have ADHD, against 9.1% of other children.</figcaption>
+  </figure>
+
+  <h3>Every measure of overlap points the same way</h3>
+  <figure>
+<!-- chart:effects -->
+<svg class="chart forest" viewBox="0 0 760 168" role="img" aria-label="Comorbidity effect sizes with 95% intervals">
+<line class="cg" x1="278.1" y1="16" x2="278.1" y2="128"/><text class="ct" x="278.1" y="144">1</text>
+<line class="cg" x1="365.2" y1="16" x2="365.2" y2="128"/><text class="ct" x="365.2" y="144">2</text>
+<line class="cg" x1="480.5" y1="16" x2="480.5" y2="128"/><text class="ct" x="480.5" y="144">5</text>
+<line class="cg" x1="567.7" y1="16" x2="567.7" y2="128"/><text class="ct" x="567.7" y="144">10</text>
+<line class="cchance" x1="278.1" y1="14" x2="278.1" y2="128"/>
+<text class="cax" x="430.0" y="162">times more than chance (log scale)</text>
+<text class="crow ctr" x="236" y="42">Observed / expected co-occurrence</text>
+<line class="fbar k-pink" x1="453.1" y1="38" x2="474.6" y2="38"/>
+<circle class="cdot k-pink" cx="464.7" cy="38" r="6.5" data-series="Observed / expected co-occurrence" data-group="estimate" data-value="4.41" data-unit=""><title>Observed / expected co-occurrence: 4.41 (4.02–4.77)</title></circle>
+<text class="cval cl" x="624" y="42">4.41 (4.02–4.77)</text>
+<text class="crow ctr" x="236" y="76">Risk ratio: ADHD with vs without autism</text>
+<line class="fbar k-blue" x1="471.1" y1="72" x2="498.1" y2="72"/>
+<circle class="cdot k-blue" cx="485.2" cy="72" r="6.5" data-series="Risk ratio: ADHD with vs without autism" data-group="estimate" data-value="5.19" data-unit=""><title>Risk ratio: ADHD with vs without autism: 5.19 (4.64–5.75)</title></circle>
+<text class="cval cl" x="624" y="76">5.19 (4.64–5.75)</text>
+<text class="crow ctr" x="236" y="110">Odds ratio</text>
+<line class="fbar k-orange" x1="530.3" y1="106" x2="577.4" y2="106"/>
+<circle class="cdot k-orange" cx="554.1" cy="106" r="6.5" data-series="Odds ratio" data-group="estimate" data-value="8.98" data-unit=""><title>Odds ratio: 8.98 (7.43–10.8)</title></circle>
+<text class="cval cl" x="624" y="110">8.98 (7.43–10.8)</text>
+</svg>
+<!-- /chart:effects -->
+    <figcaption>Effect sizes with 95% stratified&#8209;bootstrap intervals (2,000 resamples). The dashed line
+    is no association. Risk difference: <b>+38 percentage points</b> (34&ndash;43); Yule&rsquo;s Q: <b>0.80</b>.</figcaption>
+  </figure>
+
+  <h3>The overlap holds under every check</h3>
+  <figure>
+<!-- chart:robust -->
+<svg class="chart forest" viewBox="0 0 760 304" role="img" aria-label="Odds ratio for ADHD given autism under every check">
+<line class="cg" x1="275.0" y1="16" x2="275.0" y2="264"/><text class="ct" x="275.0" y="280">1</text>
+<line class="cg" x1="352.5" y1="16" x2="352.5" y2="264"/><text class="ct" x="352.5" y="280">2</text>
+<line class="cg" x1="455.0" y1="16" x2="455.0" y2="264"/><text class="ct" x="455.0" y="280">5</text>
+<line class="cg" x1="532.5" y1="16" x2="532.5" y2="264"/><text class="ct" x="532.5" y="280">10</text>
+<line class="cg" x1="610.0" y1="16" x2="610.0" y2="264"/><text class="ct" x="610.0" y="280">20</text>
+<line class="cchance" x1="275.0" y1="14" x2="275.0" y2="264"/>
+<text class="cax" x="430.0" y="298">odds ratio for ADHD given autism (log scale)</text>
+<text class="crow ctr" x="236" y="42">2024, ever told (main)</text>
+<line class="fbar k-orange" x1="499.3" y1="38" x2="541.1" y2="38"/>
+<circle class="cdot k-orange" cx="520.4" cy="38" r="6.5" data-series="2024, ever told (main)" data-group="estimate" data-value="8.98" data-unit=""><title>2024, ever told (main): 8.98 (7.43–10.8)</title></circle>
+<text class="cval cl" x="624" y="42">8.98 (7.43–10.8)</text>
+<text class="crow ctr" x="236" y="76">Adjusted for age, sex, education</text>
+<line class="fbar k-blue" x1="497.6" y1="72" x2="546.3" y2="72"/>
+<circle class="cdot k-blue" cx="520.7" cy="72" r="6.5" data-series="Adjusted for age, sex, education" data-group="estimate" data-value="9.0" data-unit=""><title>Adjusted for age, sex, education: 9.0 (7.32–11.32)</title></circle>
+<text class="cval cl" x="624" y="76">9 (7.32–11.32)</text>
+<text class="crow ctr" x="236" y="110">Current diagnosis</text>
+<line class="fbar k-blue" x1="502.5" y1="106" x2="544.4" y2="106"/>
+<circle class="cdot k-blue" cx="522.9" cy="106" r="6.5" data-series="Current diagnosis" data-group="estimate" data-value="9.18" data-unit=""><title>Current diagnosis: 9.18 (7.65–11.12)</title></circle>
+<text class="cval cl" x="624" y="110">9.18 (7.65–11.12)</text>
+<text class="crow ctr" x="236" y="144">2023 survey</text>
+<line class="fbar k-blue" x1="513.0" y1="140" x2="553.1" y2="140"/>
+<circle class="cdot k-blue" cx="534.4" cy="140" r="6.5" data-series="2023 survey" data-group="estimate" data-value="10.17" data-unit=""><title>2023 survey: 10.17 (8.4–12.03)</title></circle>
+<text class="cval cl" x="624" y="144">10.17 (8.4–12.03)</text>
+<text class="crow ctr" x="236" y="178">2022 survey</text>
+<line class="fbar k-blue" x1="477.7" y1="174" x2="515.2" y2="174"/>
+<circle class="cdot k-blue" cx="498.5" cy="174" r="6.5" data-series="2022 survey" data-group="estimate" data-value="7.38" data-unit=""><title>2022 survey: 7.38 (6.13–8.57)</title></circle>
+<text class="cval cl" x="624" y="178">7.38 (6.13–8.57)</text>
+<text class="crow ctr" x="236" y="212">Boys</text>
+<line class="fbar k-blue" x1="478.1" y1="208" x2="522.8" y2="208"/>
+<circle class="cdot k-blue" cx="501.0" cy="208" r="6.5" data-series="Boys" data-group="estimate" data-value="7.55" data-unit=""><title>Boys: 7.55 (6.15–9.17)</title></circle>
+<text class="cval cl" x="624" y="212">7.55 (6.15–9.17)</text>
+<text class="crow ctr" x="236" y="246">Girls</text>
+<line class="fbar k-blue" x1="495.4" y1="242" x2="587.9" y2="242"/>
+<circle class="cdot k-blue" cx="537.6" cy="242" r="6.5" data-series="Girls" data-group="estimate" data-value="10.47" data-unit=""><title>Girls: 10.47 (7.18–16.42)</title></circle>
+<text class="cval cl" x="624" y="246">10.47 (7.18–16.42)</text>
+</svg>
+<!-- /chart:robust -->
+    <figcaption>Odds ratio for ADHD given autism under each check: adjusted for age, sex and parent education,
+    current instead of lifetime diagnosis, other survey years, and by sex.</figcaption>
+  </figure>
+
+  <h3>It does not need a large sample</h3>
+  <table>
+    <thead><tr><th>Children in each random sample</th><th class="num">Median odds ratio</th><th class="num">Samples with a clear association</th></tr></thead>
+    <tbody>
+      <tr><td>200</td><td class="num">9.7</td><td class="num">78%</td></tr>
+      <tr><td>500</td><td class="num">9.1</td><td class="num">99%</td></tr>
+      <tr><td>1,000</td><td class="num">9.0</td><td class="num">99.9%</td></tr>
+      <tr><td>5,000</td><td class="num">9.0</td><td class="num">100%</td></tr>
+    </tbody>
+  </table>
+  <p class="small">1,000 random samples at each size. The odds ratio stays near 9 at every size; a larger sample only makes it more precise.</p>
+</section>

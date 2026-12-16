@@ -1,0 +1,18 @@
+/* ---------------------------------------------------------------- sections */
+section { padding: 46px 0; border-bottom: 1px solid var(--line); }
+section:last-of-type { border-bottom: 0; }
+h2 {
+  font-size: 25px; letter-spacing: -0.01em; color: var(--ink);
+  margin: 0 0 18px; padding-left: 13px; border-left: 4px solid var(--blue);
+}
+h3 { font-size: 17.5px; color: var(--ink); margin: 30px 0 10px; }
+p  { margin: 0 0 15px; }
+a  { color: var(--blue); }
+
+.lede { font-size: 18px; color: var(--body); }
+
+code, .mono {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.885em;
+  background: var(--panel); padding: 2px 6px; border-radius: 5px;
+}

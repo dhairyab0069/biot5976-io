@@ -1,0 +1,25 @@
+
+<section>
+  <h2>Reproduce</h2>
+  <p>Everything runs from public data with fixed seeds; one script downloads the inputs and one reruns every analysis and figure.</p>
+<pre><code>git clone https://github.com/dhairyab0069/biot5976
+cd biot5976
+pip install -r requirements.txt
+./get_data.sh     # NSCH 2022&ndash;2024, ADHD and autism GWAS, LD reference
+./run_all.sh      # every table and figure, about 30 minutes</code></pre>
+  <h3>Data</h3>
+  <ul>
+    <li>National Survey of Children&rsquo;s Health 2022&ndash;2024, US Census Bureau and HRSA.</li>
+    <li>ADHD GWAS: Demontis et al., <i>Nature Genetics</i> 2023 (<a href="https://doi.org/10.1038/s41588-022-01285-8">doi</a>).</li>
+    <li>Autism GWAS: Grove et al., <i>Nature Genetics</i> 2019 (<a href="https://doi.org/10.1038/s41588-019-0344-8">doi</a>).</li>
+    <li>1000 Genomes European LD scores and the HapMap3 SNP list.</li>
+  </ul>
+  <h3>Cite</h3>
+<pre><code>@misc{bhatia2026autismadhd,
+  title  = {Are Autism and ADHD Two Conditions, or Two Views of One?
+            Co-occurrence in National Survey Records and Shared Genetic Risk},
+  author = {Bhatia, Dhairya},
+  year   = {2026},
+  note   = {BIOT 5976 Directed Study, Northeastern University}
+}</code></pre>
+</section>

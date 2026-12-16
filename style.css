@@ -1,0 +1,378 @@
+/* MotionDoctor project page: no dependencies, no runtime imports.
+   GENERATED: style.css is css/*.css concatenated in filename order by build_io_page.py.
+   Edit the modules, not style.css.
+
+   Themes: light by default, dark on request, or "system" to follow the OS. <html data-theme>
+   is set before first paint by the inline script in the prologue. Every colour on the page,
+   charts included, reads from these tokens, so one chart is right in both themes. */
+:root,
+:root[data-theme="light"] {
+  /* Series hues stepped DOWN for a white surface: the dark set below, used on white, puts
+     --amber and --green under 3:1 against the background. */
+  --blue:  #1F6FB2;
+  --red:   #B23A52;
+  --green: #00845C;
+  --amber: #B7791F;
+  --pink:  #B9548A;
+  --orange:#D1612A;
+  --ink:   #111418;
+  --body:  #33393f;
+  --muted: #5f6873;
+  --line:  #dfe3e8;
+  --surface: #ffffff;
+  --panel: #f3f5f8;
+  --maxw: 900px;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --blue: #4DA3D9;
+  --red: #CC5A6F;
+  --green: #00C488;
+  --amber: #F0B44B;
+  --pink:  #E29CC0;
+  --orange:#EE8A4A;
+  --ink: #f2f4f7;
+  --body: #c7ccd4;
+  --muted: #9aa2ad;
+  --line: #2a2e35;
+  --surface: #14161a;
+  --panel: #1b1e24;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    --blue: #4DA3D9;
+    --red: #CC5A6F;
+    --green: #00C488;
+    --amber: #F0B44B;
+    --pink:  #E29CC0;
+    --orange:#EE8A4A;
+    --ink: #f2f4f7;
+    --body: #c7ccd4;
+    --muted: #9aa2ad;
+    --line: #2a2e35;
+    --surface: #14161a;
+    --panel: #1b1e24;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--body);
+  font: 16px/1.68 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 22px; }
+
+/* Theme switch: one pill group pinned to the corner, the same control idiom as .cfilter. */
+.md-theme {
+  position: fixed; top: 14px; right: 14px; z-index: 60;
+  display: flex; gap: 2px; padding: 3px; border-radius: 999px;
+  background: var(--panel); border: 1px solid var(--line);
+}
+.md-theme button {
+  font: inherit; font-size: 12.5px; line-height: 1; cursor: pointer;
+  color: var(--muted); background: transparent; border: 0;
+  padding: 6px 11px; border-radius: 999px;
+}
+.md-theme button:hover { color: var(--ink); }
+.md-theme button[aria-checked="true"] { background: var(--surface); color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line); }
+.md-theme button:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+@media (max-width: 620px) {
+  .md-theme { top: 8px; right: 8px; }
+  .md-theme button { padding: 6px 9px; }
+}
+
+/* ---------------------------------------------------------------- hero */
+header.hero {
+  border-bottom: 1px solid var(--line);
+  padding: 64px 0 40px;
+  text-align: center;
+}
+h1 {
+  font-size: clamp(30px, 5vw, 46px);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+h1 .sub { display: block; font-size: 0.46em; font-weight: 500; color: var(--muted);
+          letter-spacing: 0; margin-top: 12px; }
+.venue { color: var(--muted); font-size: 14.5px; margin: 6px 0 22px; }
+
+.authors { margin: 0 0 6px; font-size: 17px; color: var(--ink); }
+.equal   { margin: 0 0 4px; font-size: 13px; color: var(--muted); }
+.authors sup { font-size: 0.72em; }
+.affil   { margin: 0 0 24px; font-size: 14.5px; color: var(--muted); }
+
+.links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.links a {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 17px; border-radius: 999px;
+  background: var(--ink); color: var(--surface);
+  text-decoration: none; font-size: 14.5px; font-weight: 550;
+  transition: transform .12s ease, opacity .12s ease;
+}
+.links a:hover { transform: translateY(-1px); opacity: .88; }
+.links a.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+
+/* ---------------------------------------------------------------- sections */
+section { padding: 46px 0; border-bottom: 1px solid var(--line); }
+section:last-of-type { border-bottom: 0; }
+h2 {
+  font-size: 25px; letter-spacing: -0.01em; color: var(--ink);
+  margin: 0 0 18px; padding-left: 13px; border-left: 4px solid var(--blue);
+}
+h3 { font-size: 17.5px; color: var(--ink); margin: 30px 0 10px; }
+p  { margin: 0 0 15px; }
+a  { color: var(--blue); }
+
+.lede { font-size: 18px; color: var(--body); }
+
+code, .mono {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.885em;
+  background: var(--panel); padding: 2px 6px; border-radius: 5px;
+}
+
+/* ---------------------------------------------------------------- callouts */
+.note {
+  background: var(--panel); border-left: 4px solid var(--amber);
+  padding: 15px 18px; border-radius: 0 8px 8px 0; margin: 20px 0;
+  font-size: 15.2px;
+}
+.note strong { color: var(--ink); }
+
+.todo {
+  background: repeating-linear-gradient(45deg, var(--panel), var(--panel) 9px,
+              transparent 9px, transparent 18px);
+  border: 1px dashed var(--muted); border-radius: 8px;
+  padding: 13px 16px; margin: 16px 0; font-size: 14.5px; color: var(--muted);
+}
+.todo b { color: var(--ink); }
+
+/* ---------------------------------------------------------------- stat tiles */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr));
+         gap: 13px; margin: 26px 0; }
+.stat { background: var(--panel); border-radius: 10px; padding: 17px 16px;
+        border-top: 3px solid var(--blue); }
+.stat .n { font-size: 27px; font-weight: 680; color: var(--ink); line-height: 1.1;
+           letter-spacing: -0.02em; }
+.stat .l { font-size: 13px; color: var(--muted); margin-top: 5px; }
+.stat.red   { border-top-color: var(--red); }
+.stat.green { border-top-color: var(--green); }
+.stat.amber { border-top-color: var(--amber); }
+
+/* ---------------------------------------------------------------- tables */
+table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14.6px; }
+th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; font-size: 12.6px;
+     text-transform: uppercase; letter-spacing: .045em; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr:hover { background: var(--panel); }
+.chance { color: var(--muted); font-style: italic; }
+
+/* ---------------------------------------------------------------- figures */
+figure { margin: 26px 0; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line);
+             border-radius: 9px; background: var(--panel); }
+figcaption { font-size: 13.8px; color: var(--muted); margin-top: 10px; line-height: 1.55; }
+figcaption b { color: var(--ink); }
+
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+          margin-right: 5px; vertical-align: baseline; }
+.s-blue { background: var(--blue); } .s-red { background: var(--red); }
+.s-green { background: var(--green); } .s-amber { background: var(--amber); }
+.s-pink { background: var(--pink); }
+.dotk { display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+        background: var(--surface); border: 1.4px solid var(--ink); margin-right: 5px;
+        vertical-align: -1px; }
+.mosk { display: inline-block; width: 10px; height: 10px; margin-right: 5px;
+        vertical-align: -1px; border-radius: 2px;
+        background: repeating-conic-gradient(var(--pink) 0% 25%, transparent 0% 50%) 0 0/6px 6px; }
+.s-orange { background: var(--orange); }
+
+/* --- horizontal forms: row labels, segment labels, word labels ------------------- */
+.chart .crow    { fill: var(--ink); font-size: 11.5px; }
+.chart .cbword  { fill: var(--ink); font-size: 11.5px; text-anchor: middle; }
+.chart .cseglab { fill: var(--muted); font-size: 11px; text-anchor: middle; }
+.chart .csegn   { fill: var(--ink); font-weight: 650; }
+.chart .coff    { fill: var(--muted); font-size: 11.5px; text-anchor: start;
+                  font-style: italic; }
+.chart .caxis   { stroke: var(--muted); stroke-width: 1.2; opacity: .8; }
+
+/* The make-up strip is ONE quantity (instances) split into parts, so its segments step
+   through a single hue rather than taking four categorical colours: the categories are
+   already named on the strip, and four hues would imply four unrelated series. */
+.chart .kseg.s0 { fill: #7FC0EA; }
+.chart .kseg.s1 { fill: #5FA5D4; }
+.chart .kseg.s2 { fill: #3F7FAE; }
+.chart .kseg.s3 { fill: #2A5C82; }
+/* Series colours are NAMED, not positional: an entity keeps its hue across figures
+   (TimeBlind is green everywhere) rather than depending on which slot it landed in. */
+.chart .k-blue   { fill: var(--blue);   stroke: var(--blue); }
+.chart .k-green  { fill: var(--green);  stroke: var(--green); }
+.chart .k-red    { fill: var(--red);    stroke: var(--red); }
+.chart .k-amber  { fill: var(--amber);  stroke: var(--amber); }
+.chart .k-pink   { fill: var(--pink);   stroke: var(--pink); }
+.chart .k-orange { fill: var(--orange); stroke: var(--orange); }
+
+.chart .cline { fill: none; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .cdot  { stroke: var(--surface); stroke-width: 1.6; }
+
+.chart .cbar, .chart .cdot { transition: opacity .1s; cursor: default; }
+/* Hovering a chart de-emphasises the marks you are not pointing at. At .45 this read as
+   "the chart is greyed out / broken" rather than as focus, so it is a light touch. */
+.chart:hover .cbar, .chart:hover .cdot { opacity: .72; }
+.chart .cbar:hover, .chart .cdot:hover { opacity: 1; }
+
+/* The chart legend reuses the swatch chips from the rest of the page. */
+.clegend { display: flex; flex-wrap: wrap; gap: 18px; font-size: 12.5px; color: var(--muted); margin: 6px 0 0; }
+
+/* Chart tooltip. One element for the whole page, moved to the cursor -- cheaper than a
+   tooltip per chart and it cannot end up with two visible at once. */
+.ctip {
+  position: fixed; z-index: 50; pointer-events: none;
+  opacity: 0; transition: opacity .1s;
+  /* A panel step, NOT the old inverted (near-white) chip. Inverting was right when the
+     page was light; on a dark page it glares, it washes out the series dots below, which
+     are stepped for a dark backdrop, and it made .ctq invisible -- that rule paints the
+     question in var(--ink), which WAS the tooltip's own background. */
+  background: var(--panel); color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 6px 10px; border-radius: 6px;
+  font-size: 12.5px; line-height: 1.35; white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0,0,0,.55);
+}
+.ctip.on { opacity: 1; }
+/* Multi-row layout: a header naming the x-position, then one row per series that shares
+   it. Values are right-aligned in a fixed column so several rows read as a small table
+   rather than ragged text. */
+.ctip .cth { display: block; opacity: .7; font-size: 11px; margin-bottom: 5px; }
+.ctip .ctr2 {
+  display: flex; align-items: center; gap: 7px; line-height: 1.5;
+}
+.ctip .ctr2 b { margin-left: auto; padding-left: 14px; font-variant-numeric: tabular-nums; }
+.ctip .cts { width: 8px; height: 8px; border-radius: 50%; flex: none; background: currentColor; }
+.ctip .ctu { display: block; opacity: .6; font-size: 10.5px; margin-top: 5px; }
+
+/* The swatch reuses the chart's own series colours, so tooltip and plot cannot drift. */
+.ctip .k-blue { color: var(--blue); }   .ctip .k-green  { color: var(--green); }
+.ctip .k-red  { color: var(--red); }    .ctip .k-amber  { color: var(--amber); }
+.ctip .k-pink { color: var(--pink); }   .ctip .k-orange { color: var(--orange); }
+.ctip .k-uniform { color: var(--blue); } .ctip .k-random { color: var(--red); }
+.ctip .k-hornet  { color: var(--green); } .ctip .k-f2c { color: var(--pink); }
+
+/* Every peer at the hovered x lights up together, so the tooltip's rows and the marks
+   they describe are visibly the same set. */
+.chart .cbar.hot, .chart .cdot.hot { opacity: 1; }
+.chart .cdot.hot { r: 5; }
+
+/* ---- Project-specific: the "a bit of chaos" theme ---------------------------------
+   Autism is orange, ADHD is blue and "both" is purple everywhere on the page, charts
+   included. The motion (drifting hero dots, tilted notes, count-ups, reveal on scroll)
+   is decorative and switches off entirely under prefers-reduced-motion. */
+:root, :root[data-theme="light"] { --asd: #D1612A; --adhd: #1F6FB2; --both: #7A3FA0; --maxw: 940px; }
+:root[data-theme="dark"] { --asd: #EE8A4A; --adhd: #4DA3D9; --both: #B48AD8; }
+@media (prefers-color-scheme: dark) { :root[data-theme="system"] { --asd: #EE8A4A; --adhd: #4DA3D9; --both: #B48AD8; } }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 16px; }
+
+/* Hero: the canvas of drifting dots sits behind the title. */
+header.hero { position: relative; overflow: hidden; padding: 84px 0 56px; }
+header.hero .wrap { position: relative; z-index: 1; }
+#chaos { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: .55; }
+header.hero h1 { text-shadow: 0 0 18px var(--surface), 0 0 4px var(--surface); }
+header.hero .sub, header.hero .venue, header.hero .affil { text-shadow: 0 0 10px var(--surface); }
+
+/* Headings get a hand-drawn squiggle instead of a ruled border. */
+h2 { border-left: 0; padding-left: 0; display: inline-block; position: relative; padding-bottom: 10px; }
+h2::after { content: ""; position: absolute; left: 0; right: -6px; bottom: 0; height: 9px;
+            background: no-repeat left/100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 9' preserveAspectRatio='none'%3E%3Cpath d='M1 5 C 18 0, 30 9, 48 4 S 80 1, 96 6 S 130 8, 150 3 S 182 1, 199 5' fill='none' stroke='%237A3FA0' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E"); }
+h2 + * { clear: both; }
+
+/* Stat tiles become scattered sticky notes that straighten on hover. */
+.stats { gap: 18px; }
+.stat { border-top: 0; border-radius: 6px; box-shadow: 0 6px 16px rgba(0,0,0,.08); transition: transform .25s ease; }
+.stat:nth-child(1) { transform: rotate(-2.2deg); background: color-mix(in srgb, var(--both) 12%, var(--panel)); }
+.stat:nth-child(2) { transform: rotate(1.6deg) translateY(6px); background: color-mix(in srgb, var(--asd) 12%, var(--panel)); }
+.stat:nth-child(3) { transform: rotate(-1deg) translateY(-3px); background: color-mix(in srgb, var(--adhd) 11%, var(--panel)); }
+.stat:nth-child(4) { transform: rotate(2.4deg) translateY(4px); background: color-mix(in srgb, var(--both) 16%, var(--panel)); }
+.stat:hover { transform: rotate(0) translateY(-3px) scale(1.03); }
+
+/* Research questions */
+.rqs { display: grid; gap: 14px; }
+.rq { display: flex; gap: 18px; align-items: center; background: var(--panel); border-radius: 10px; padding: 18px 20px; }
+.rq:nth-child(1) { transform: rotate(-.4deg); } .rq:nth-child(2) { transform: rotate(.5deg); }
+.rqtag { font-size: 30px; font-weight: 800; color: var(--both); letter-spacing: -.02em; min-width: 70px; }
+.rqq { font-size: 19px; font-weight: 650; color: var(--ink); }
+.rqhow { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+/* Approach: two lanes of steps */
+.flow { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 10px; }
+.lane { border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.lane:nth-child(1) { border-top: 4px solid var(--asd); } .lane:nth-child(2) { border-top: 4px solid var(--adhd); }
+.lanehead { font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+.steps { display: grid; gap: 8px; counter-reset: s; }
+.step { background: var(--panel); border-radius: 8px; padding: 10px 12px 10px 40px; position: relative; font-size: 14.5px; }
+.step::before { counter-increment: s; content: counter(s); position: absolute; left: 12px; top: 10px; width: 20px; height: 20px;
+                border-radius: 50%; background: var(--both); color: #fff; font-size: 12px; font-weight: 700; text-align: center; line-height: 20px; }
+.step b { display: block; color: var(--ink); } .step span { color: var(--muted); font-size: 13.5px; }
+@media (max-width: 680px) { .flow { grid-template-columns: 1fr; } }
+
+/* Charts */
+.euler .ef-asd { fill: var(--asd); opacity: .55; } .euler .ef-adhd { fill: var(--adhd); opacity: .45; }
+.euler .eboth { fill: #fff; } .euler .elab { font-size: 13px; font-weight: 700; text-anchor: middle; }
+.euler .e-asdt { fill: var(--asd); } .euler .e-adhdt { fill: var(--adhd); }
+.euler .e-asd, .euler .e-adhd { transition: transform 1.4s cubic-bezier(.2,.8,.2,1); }
+.euler:not(.in) .e-asd { transform: translateX(-70px); } .euler:not(.in) .e-adhd { transform: translateX(90px); }
+.chart .k-grey { fill: var(--muted); stroke: var(--muted); }
+.chart .fbar { stroke-width: 4; stroke-linecap: round; fill: none; }
+.chart.scat .sdot { opacity: .75; stroke: none; }
+.chart.scat .qsame { fill: var(--both); opacity: .06; }
+.chart.scat .ring { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.chart.scat .clab { fill: var(--ink); font-size: 11.5px; } .chart.scat .clab.ctr { text-anchor: end; }
+.chart.scat .qlab { fill: var(--both); font-size: 12px; font-weight: 650; text-anchor: end; } .chart.scat .ql { text-anchor: start; }
+.chart.rg .rgtrack { stroke: var(--line); stroke-width: 10; stroke-linecap: round; }
+.chart.rg .rgfill { stroke: var(--both); stroke-width: 10; stroke-linecap: round; opacity: .35; }
+.chart.rg .grove { fill: var(--ink); }
+.chart .k-pink { fill: var(--both); stroke: var(--both); }
+.chart .k-orange { fill: var(--asd); stroke: var(--asd); }
+.chart .k-blue { fill: var(--adhd); stroke: var(--adhd); }
+
+/* Scatter dots tumble in from random offsets when the chart is reached. */
+.chart.scat .sdot { transition: transform .9s cubic-bezier(.2,.8,.2,1), opacity .9s; transition-delay: calc(var(--i) * 12ms); }
+.chart.scat:not(.in) .sdot { transform: translate(calc((var(--i) - 20) * 3px), calc((20 - var(--i)) * 2px)); opacity: 0; }
+
+/* Takeaway */
+.takeaway .big { font-size: 22px; color: var(--ink); line-height: 1.4; }
+.takeaway .two { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+.takeaway .two > div { background: var(--panel); border-radius: 10px; padding: 14px 16px; }
+.takeaway .two > div:nth-child(1) { transform: rotate(-1deg); } .takeaway .two > div:nth-child(3) { transform: rotate(1deg); }
+.takeaway .two b { color: var(--both); } .takeaway .two p { margin: 6px 0 0; font-size: 14.5px; }
+@media (max-width: 760px) { .takeaway .two { grid-template-columns: 1fr; } }
+
+pre { background: var(--panel); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-size: 13.5px; }
+pre code { background: none; padding: 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.foot { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 13.5px; text-align: center; }
+
+/* Sections drift up into place as they are reached. */
+.reveal { opacity: 0; transform: translateY(18px) rotate(-.3deg); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  #chaos { display: none; }
+  .reveal, .reveal.in, .euler .e-asd, .euler .e-adhd, .chart.scat .sdot { transition: none !important; transform: none !important; opacity: 1 !important; }
+  .stat, .rq, .takeaway .two > div { transform: none !important; }
+}

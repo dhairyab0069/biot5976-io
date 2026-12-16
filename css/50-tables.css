@@ -1,0 +1,8 @@
+/* ---------------------------------------------------------------- tables */
+table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14.6px; }
+th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; font-size: 12.6px;
+     text-transform: uppercase; letter-spacing: .045em; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr:hover { background: var(--panel); }
+.chance { color: var(--muted); font-style: italic; }

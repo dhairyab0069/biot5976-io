@@ -1,0 +1,15 @@
+/* ---------------------------------------------------------------- callouts */
+.note {
+  background: var(--panel); border-left: 4px solid var(--amber);
+  padding: 15px 18px; border-radius: 0 8px 8px 0; margin: 20px 0;
+  font-size: 15.2px;
+}
+.note strong { color: var(--ink); }
+
+.todo {
+  background: repeating-linear-gradient(45deg, var(--panel), var(--panel) 9px,
+              transparent 9px, transparent 18px);
+  border: 1px dashed var(--muted); border-radius: 8px;
+  padding: 13px 16px; margin: 16px 0; font-size: 14.5px; color: var(--muted);
+}
+.todo b { color: var(--ink); }
